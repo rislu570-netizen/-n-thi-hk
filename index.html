@@ -1,0 +1,413 @@
+DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ôn thi HK1 · Sinh, Hóa, Lí 10</title>
+<meta name="claude:search" content="Ứng dụng trắc nghiệm ôn thi học kì 1 Sinh học lớp 10 (Kết nối tri thức), gồm bài 7 tế bào nhân sơ, bài 8 tế bào nhân thực, bài 10 trao đổi chất qua màng tế bào. Phần 2 là Hóa học lớp 10 với các dạng bài trắc nghiệm, đúng sai, trả lời ngắn và tự luận theo đề cương, phần 3 là Vật lí lớp 10 học kì 1, có tóm tắt và ví dụ thực tế. Chọn bài, làm từng câu, xem giải thích và làm lại các câu sai. Giao diện gọn, giống một bộ flashcard hoặc quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1f2420;--mu:#6b716c;--ac:#2f7d5b;--acx:#fff;--ok:#dff3e7;--okb:#2f7d5b;--no:#fbe3e0;--nob:#c4493b;--bd:#dedcd4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16191a;--card:#212628;--tx:#eceee9;--mu:#9aa29c;--ac:#5fc397;--acx:#10211a;--ok:#1d3a2c;--okb:#5fc397;--no:#402221;--nob:#ee7d6f;--bd:#363c3e}}
+:root[data-theme="dark"]{--bg:#16191a;--card:#212628;--tx:#eceee9;--mu:#9aa29c;--ac:#5fc397;--acx:#10211a;--ok:#1d3a2c;--okb:#5fc397;--no:#402221;--nob:#ee7d6f;--bd:#363c3e}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:8px 0 4px}p.s{color:var(--mu);margin:0 0 18px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip,.btn,.opt{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}.chip:disabled{opacity:.5;cursor:not-allowed}
+.btn{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600;width:100%;text-align:center}
+.btn.g{background:var(--card);color:var(--tx);border-color:var(--bd);margin-top:8px}
+.top{display:flex;justify-content:space-between;color:var(--mu);font-size:14px;margin-bottom:8px}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ac)}
+.q{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin-bottom:9px}
+.opt.ok{background:var(--ok);border-color:var(--okb)}.opt.no{background:var(--no);border-color:var(--nob)}
+.ex{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);font-size:15px}
+.big{font-size:44px;font-weight:700;text-align:center;margin:6px 0}
+.tabs{display:flex;gap:8px;margin:6px 0 14px}.tab{flex:1;font:inherit;font-size:14px;font-weight:600;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 8px;cursor:pointer}.tab.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f7d5b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ôn thi HK1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main>
+<section id="home">
+<div class="tabs" id="tabs"></div>
+<h1 id="ttl"></h1>
+<p class="s" id="sub"></p>
+<div class="card"><b>Chọn bài</b><div class="chips" id="chips"></div>
+<div class="ex" id="sm" hidden></div>
+<button class="btn g" id="sb" style="margin:0 0 8px">Xem tóm tắt</button>
+<button class="btn" id="go">Bắt đầu làm bài</button></div>
+</section>
+<section id="quiz" hidden>
+<div class="top"><span id="pg"></span><span id="sc"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="card"><div class="s" id="tag" style="font-size:13px;color:var(--mu)"></div><p class="q" id="qt"></p><div id="ops"></div><div class="ex" id="ex" hidden></div></div>
+<button class="btn" id="nx" hidden>Câu tiếp theo</button>
+</section>
+<section id="res" hidden>
+<div class="card"><div class="s" style="text-align:center">Kết quả</div><div class="big" id="rs"></div><p class="s" id="rm" style="text-align:center"></p>
+<button class="btn" id="rw">Làm lại các câu sai</button>
+<button class="btn g" id="ra">Làm lại từ đầu</button>
+<button class="btn g" id="rh">Về trang chọn bài</button></div>
+</section>
+</main>
+<script>
+// Mỗi câu: [bài, câu hỏi, [đáp án đúng, sai, sai, sai], giải thích]
+const BIO=[
+[7,"Đặc điểm nổi bật của tế bào nhân sơ là gì?",["Chưa có nhân hoàn chỉnh, vùng nhân không có màng bao","Có nhân với màng nhân","Có nhiều bào quan có màng","Kích thước lớn hơn tế bào nhân thực"],"Không có màng nhân và không có bào quan có màng."],
+[7,"Kích thước điển hình của tế bào nhân sơ?",["Khoảng 1–5 µm","Khoảng 10–100 µm","Khoảng 1 mm","Khoảng 0,01 µm"],"Nhỏ hơn nhiều so với tế bào nhân thực (10–100 µm)."],
+[7,"Vì sao tế bào nhân sơ nhỏ thì trao đổi chất và sinh sản nhanh?",["Tỉ lệ S/V lớn","Có nhiều DNA hơn","Có nhiều ti thể","Thành tế bào mỏng hơn"],"Càng nhỏ, S/V càng lớn nên trao đổi chất với môi trường nhanh."],
+[7,"Thành tế bào vi khuẩn cấu tạo chủ yếu từ chất nào?",["Peptidoglycan","Cellulose","Chitin","Phospholipid"],"Cellulose là của thực vật, chitin là của nấm."],
+[7,"Vi khuẩn Gram dương và Gram âm khác nhau thế nào?",["Dương: thành dày, màu tím. Âm: thành mỏng, màu đỏ","Dương: thành mỏng, màu đỏ. Âm: thành dày, màu tím","Cả hai đều bắt màu tím","Gram dương không có thành tế bào"],"Peptidoglycan dày giữ màu tím, mỏng thì bắt màu đỏ."],
+[7,"Ribosome và vật chất di truyền của tế bào nhân sơ là gì?",["Ribosome 70S; DNA vòng ở vùng nhân","Ribosome 80S; DNA thẳng trong nhân","Không có ribosome; vật chất di truyền là RNA","Ribosome 80S; DNA vòng trong ti thể"],"Nhân thực mới có ribosome 80S và DNA thẳng."],
+[7,"Bào quan duy nhất có ở tế bào nhân sơ là gì?",["Ribosome","Ti thể","Bộ Golgi","Lưới nội chất"],"Ribosome không có màng bao bọc."],
+[7,"Plasmid là gì?",["DNA vòng nhỏ ngoài vùng nhân, có thể mang gen kháng kháng sinh","Bào quan tổng hợp protein","Lớp vỏ nhầy bao quanh vi khuẩn","Enzyme phân giải thành tế bào"],"Plasmid không bắt buộc nhưng có thể truyền giữa các vi khuẩn."],
+[7,"Roi (tiên mao) của vi khuẩn có chức năng gì?",["Giúp di chuyển","Bám vào tế bào chủ","Dự trữ chất dinh dưỡng","Chống bạch cầu tiêu diệt"],"Lông giúp bám dính, vỏ nhầy giúp bảo vệ."],
+[7,"Lông (pili) ở vi khuẩn giúp gì?",["Bám dính vào bề mặt, tế bào chủ","Di chuyển nhanh","Tổng hợp protein","Hấp thụ ánh sáng"],"Góp phần giúp vi khuẩn gây bệnh."],
+[7,"Vỏ nhầy ở một số vi khuẩn có vai trò gì?",["Bảo vệ, hạn chế bị bạch cầu tiêu diệt","Giúp di chuyển","Tổng hợp ATP","Chứa DNA"],"Còn giúp vi khuẩn chống khô."],
+[7,"Vì sao penicillin diệt vi khuẩn mà ít hại tế bào người?",["Ức chế tạo thành peptidoglycan, tế bào người không có thành","Phá DNA vòng","Tế bào người không có màng sinh chất","Phá ribosome 80S"],"Nhờ khác biệt cấu trúc giữa vi khuẩn và tế bào người."],
+[7,"Tế bào nhân sơ sinh sản chủ yếu bằng hình thức nào?",["Phân đôi","Nguyên phân có thoi phân bào","Giảm phân","Nảy chồi bằng bào tử hữu tính"],"Nhanh nhờ cấu trúc đơn giản."],
+[7,"Sinh vật nào KHÔNG phải sinh vật nhân sơ?",["Nấm men","E. coli","Vi khuẩn lam","Vi khuẩn lactic"],"Nấm men là nấm đơn bào có nhân thực."],
+[7,"Vì sao cần phân biệt vi khuẩn Gram dương và Gram âm?",["Để chọn kháng sinh phù hợp","Để biết có DNA hay không","Để đo kích thước","Để biết có ribosome hay không"],"Hai nhóm nhạy với kháng sinh khác nhau."],
+[8,"Điểm khác biệt cơ bản của tế bào nhân thực so với nhân sơ?",["Có nhân hoàn chỉnh và bào quan có màng","Không có màng sinh chất","Chỉ có ở sinh vật đơn bào","Không có ribosome"],"Nhờ đó phân chia chức năng hiệu quả hơn."],
+  
+[8,"Chức năng của ti thể và lục lạp lần lượt là gì?",["Ti thể: hô hấp tạo ATP. Lục lạp: quang hợp","Ti thể: quang hợp. Lục lạp: hô hấp","Ti thể: tổng hợp protein. Lục lạp: tiêu hóa","Ti thể: đóng gói protein. Lục lạp: dự trữ nước"],"Lục lạp chỉ có ở thực vật và tảo."],
+[8,"Phân biệt lưới nội chất hạt và lưới nội chất trơn.",["Hạt có ribosome, tổng hợp protein. Trơn tổng hợp lipid, giải độc","Hạt tổng hợp lipid. Trơn tổng hợp protein","Cả hai đều có ribosome bám","Hạt chứa DNA. Trơn chứa enzyme tiêu hóa"],"Ribosome bám trên lưới hạt."],
+[8,"Bộ Golgi có chức năng chính nào?",["Gói, biến đổi và phân phối sản phẩm của tế bào","Phân giải chất thải bằng enzyme","Tổng hợp ATP","Chứa DNA"],"Gồm các túi dẹt xếp chồng."],
+[8,"Lysosome và không bào có đặc điểm gì?",["Lysosome chứa enzyme tiêu hóa; không bào chứa nước, chất dự trữ, sắc tố","Lysosome quang hợp; không bào tạo ATP","Lysosome chứa DNA; không bào tổng hợp protein","Cả hai chỉ có ở vi khuẩn"],"Không bào lớn thường gặp ở tế bào thực vật."],
+[8,"Thành tế bào của thực vật và nấm cấu tạo từ chất nào?",["Thực vật: cellulose. Nấm: chitin","Thực vật: chitin. Nấm: cellulose","Cả hai: peptidoglycan","Cả hai không có thành"],"Tế bào động vật không có thành."],
+[8,"Chức năng chính của nhân tế bào là gì?",["Chứa DNA, điều khiển hoạt động sống","Tổng hợp ATP","Tiêu hóa chất thải","Dự trữ nước"],"Nhân là trung tâm điều khiển của tế bào."],
+[8,"Nhân con (hạch nhân) có vai trò gì?",["Tổng hợp rRNA và lắp ráp ribosome","Tạo ATP","Đóng gói protein","Phân giải chất độc"],"Tế bào tổng hợp nhiều protein có nhân con lớn."],
+[8,"Cấu trúc của ti thể gồm những phần nào?",["Màng kép, mào, chất nền chứa DNA vòng và ribosome","Màng đơn, không có chất nền","Màng kép, có grana chứa diệp lục","Không có màng, chỉ có enzyme"],"Màng trong gấp nếp để tăng diện tích tạo ATP."],
+[8,"Cấu trúc của lục lạp gồm những phần nào?",["Màng kép, grana (túi tilacoid), chất nền stroma","Mào, chất nền, màng đơn","Chỉ có màng trong","Lưới nội chất và ribosome 80S"],"Diệp lục nằm trên màng tilacoid."],
+[8,"Thành phần nào chỉ có ở tế bào thực vật, không có ở động vật?",["Lục lạp, thành cellulose, không bào lớn","Ti thể và ribosome","Màng sinh chất","Nhân và bộ Golgi"],"Trung thể thì có ở động vật."],
+[8,"Mô hình cấu trúc màng sinh chất được gọi là gì?",["Mô hình khảm động","Mô hình lớp đơn tĩnh","Mô hình sợi xoắn","Mô hình túi kín"],"Lớp kép phospholipid với protein khảm, các phân tử di chuyển được."],
+[8,"Màng sinh chất có những chức năng nào?",["Ngăn cách, trao đổi chất chọn lọc, thu nhận tín hiệu, nhận biết tế bào","Chỉ bảo vệ tế bào","Chỉ tổng hợp protein","Chỉ dự trữ năng lượng"],"Thụ thể thu nhận tín hiệu, glycoprotein giúp nhận biết."],
+[8,"Khung xương tế bào có chức năng gì?",["Nâng đỡ, giữ hình dạng, neo bào quan, vận chuyển nội bào","Tổng hợp lipid","Quang hợp","Tạo ATP"],"Là mạng lưới sợi protein."],
+[8,"Tế bào tuyến tiết enzyme tiêu hóa có bào quan nào phát triển mạnh?",["Lưới nội chất hạt và bộ Golgi","Lục lạp","Thành tế bào","Không bào lớn"],"Enzyme là protein: tổng hợp ở lưới hạt, đóng gói ở Golgi."],
+[10,"Thẩm thấu là gì?",["Nước khuếch tán qua màng, từ nơi chất tan thấp sang cao","Chất tan vận chuyển qua màng nhờ ATP","Chất tan đi từ nơi thấp lên cao","Nuốt hạt lớn vào tế bào"],"Không tốn năng lượng."],
+[10,"Dung dịch ưu trương là gì?",["Nồng độ chất tan cao hơn trong tế bào","Nồng độ chất tan thấp hơn trong tế bào","Nồng độ chất tan bằng trong tế bào","Không có chất tan"],"Nước đi ra khỏi tế bào."],
+[10,"Dung dịch nhược trương là gì?",["Nồng độ chất tan thấp hơn trong tế bào","Nồng độ chất tan cao hơn trong tế bào","Nồng độ chất tan bằng nhau","Dung dịch có độ nhớt thấp"],"Nước đi vào tế bào."],
+[10,"Dung dịch đẳng trương có đặc điểm gì?",["Nồng độ chất tan bằng trong tế bào, nước ra vào cân bằng","Nước chỉ đi vào tế bào","Nước chỉ đi ra khỏi tế bào","Tế bào luôn bị vỡ"],"Tế bào giữ nguyên hình dạng."],
+[10,"Đặt tế bào biểu bì lá vào dung dịch ưu trương thì hiện tượng gì xảy ra?",["Co nguyên sinh: màng sinh chất tách khỏi thành","Tế bào trương lên","Không có hiện tượng gì","Thành tế bào bị phân hủy"],"Nước thẩm thấu ra ngoài."],
+[10,"Làm thế nào để xảy ra phản co nguyên sinh?",["Cho tế bào vào nước cất hoặc dung dịch nhược trương","Thêm dung dịch muối đậm đặc hơn","Đun nóng tế bào","Để khô tiêu bản trong không khí"],"Nước thẩm thấu trở lại vào tế bào."],
+[10,"Vì sao dùng biểu bì lá thài lài tía hoặc hành tím làm mẫu?",["Có sắc tố trong không bào nên dễ quan sát","Không có thành tế bào","Có lục lạp rất lớn","Không có màng sinh chất"],"Dễ thấy chất nguyên sinh co hoặc căng."],
+[10,"Cách lấy mẫu biểu bì lá đúng là gì?",["Xé hoặc lột lớp biểu bì mỏng ở mặt dưới lá","Cắt lát dày cả lá","Nghiền nát lá","Đun lá trong nước sôi"],"Mẫu mỏng để ánh sáng xuyên qua."],
+[10,"Làm thế nào thay dung dịch dưới lamen mà không nhấc lamen?",["Nhỏ ở một cạnh, dùng giấy thấm ở cạnh đối diện","Bỏ lamen rồi nhỏ trực tiếp","Thổi cho khô rồi nhỏ","Đun nóng lam kính"],"Dung dịch mới sẽ tràn vào đúng vị trí mẫu."],
+[10,"Khi co nguyên sinh, phần nào co lại?",["Chất nguyên sinh co, thành tế bào giữ nguyên","Thành tế bào co, chất nguyên sinh không co","Cả hai co như nhau","Không phần nào thay đổi"],"Thành cellulose cứng chắc."],
+[10,"Khi co nguyên sinh, không bào thay đổi thế nào?",["Nhỏ lại, màu tím đậm hơn","Lớn lên, màu nhạt đi","Biến mất hoàn toàn","Không thay đổi"],"Nước ra khỏi không bào, sắc tố cô đặc."],
+[10,"Điều gì xảy ra nếu tế bào bị co nguyên sinh quá lâu?",["Có thể chết, không phản co được nữa","Tự phản co ngay","Tạo thêm thành mới","Nhân đôi"],"Mất nước kéo dài làm tổn thương màng."],
+[10,"Điều gì xảy ra với tế bào động vật (hồng cầu) trong nước cất?",["Trương lên, có thể vỡ vì không có thành","Teo nhăn lại","Không thay đổi","Co nguyên sinh"],"Không có thành để chống đỡ."],
+[10,"Vì sao muối dưa hoặc rắc muối vào rau thì rau mềm, ra nước?",["Dung dịch muối ưu trương làm nước từ tế bào rau ra ngoài","Muối làm tế bào rau phân chia","Muối phá thành tế bào","Muối làm rau quang hợp"],"Rau mất độ căng nên héo mềm."],
+[10,"Vì sao bón phân quá nhiều làm cây héo, chết?",["Dung dịch đất ưu trương nên rễ không hút được nước, thậm chí mất nước","Lá nhận quá nhiều ánh sáng","Rễ hút quá nhiều nước","Thành tế bào dày hơn"],"Nồng độ chất tan trong đất cao hơn tế bào lông hút."],
+[7,"Nhóm sinh vật nào có cấu tạo tế bào nhân sơ?",["Vi khuẩn và vi khuẩn cổ","Nấm men","Tảo lục","Động vật nguyên sinh"],"Nấm men, tảo và động vật nguyên sinh là nhân thực."],
+[7,"Màng sinh chất của tế bào nhân sơ cấu tạo chủ yếu từ gì?",["Lớp kép phospholipid và protein","Cellulose và pectin","Peptidoglycan","Chitin và protein"],"Có tính thấm chọn lọc."],
+[7,"Vùng nhân của tế bào nhân sơ chứa gì?",["Một phân tử DNA dạng vòng, không có màng bao","Nhiều NST thẳng có màng bao","Chỉ có RNA","Ribosome và lysosome"],"Vì không có màng nhân nên gọi là nhân sơ."],
+[7,"Chức năng của ribosome là gì?",["Tổng hợp protein","Tạo ATP","Quang hợp","Chứa DNA"],"Ribosome là nơi dịch mã."],
+[7,"Thành tế bào vi khuẩn có chức năng gì?",["Giữ hình dạng, bảo vệ tế bào, chống vỡ do thẩm thấu","Tổng hợp lipid","Điều khiển hoạt động tế bào","Thực hiện quang hợp"],"Quy định hình dạng cầu, que, xoắn."],
+[7,"Vì sao vi khuẩn Gram âm bắt màu đỏ sau khi nhuộm Gram?",["Peptidoglycan mỏng nên mất màu tím, bắt thuốc nhuộm bổ sung","Peptidoglycan dày giữ màu tím","Không có màng sinh chất","Không có DNA"],"Lớp mỏng không giữ được thuốc nhuộm tím."],
+[7,"Tế bào chất của tế bào nhân sơ có đặc điểm nào?",["Dịch keo bán lỏng chứa ribosome, không có hệ thống nội màng","Có hệ thống nội màng phức tạp","Có ti thể và lục lạp","Có nhân con"],"Không có bào quan có màng."],
+[7,"So sánh DNA của tế bào nhân sơ và nhân thực.",["Nhân sơ: DNA vòng, không màng bao. Nhân thực: DNA thẳng kết hợp protein, trong nhân","Nhân sơ: DNA thẳng trong nhân. Nhân thực: DNA vòng","Cả hai đều là DNA vòng trong nhân","Nhân sơ có RNA, nhân thực có DNA"],"Nhân thực: DNA kết hợp histone tạo NST."],
+[7,"Ribosome nhân sơ khác nhân thực ở điểm nào?",["Nhân sơ 70S, nhỏ hơn. Nhân thực 80S","Nhân sơ 80S. Nhân thực 70S","Nhân sơ không có ribosome","Hai loại giống nhau"],"Cơ sở để một số kháng sinh chỉ tác động lên vi khuẩn."],
+[7,"Tỉ lệ S/V thay đổi thế nào khi kích thước tế bào giảm?",["S/V tăng","S/V giảm","S/V không đổi","S/V bằng 0"],"Tế bào nhỏ trao đổi chất nhanh hơn."],
+[8,"Nhân tế bào nhân thực có cấu trúc chính nào?",["Màng kép có lỗ nhân, chất nhiễm sắc, nhân con","Màng đơn, không có lỗ","Chỉ có DNA trần","Màng đơn, ribosome 70S"],"Chất nhiễm sắc gồm DNA và protein."],
+[8,"Lỗ nhân có chức năng gì?",["Trao đổi chất giữa nhân và tế bào chất","Tổng hợp lipid","Chứa enzyme tiêu hóa","Giúp tế bào di chuyển"],"mRNA, ribosome ra khỏi nhân; protein vào nhân."],
+[8,"Ribosome ở tế bào nhân thực tồn tại ở dạng nào?",["80S, tự do trong tế bào chất hoặc bám lưới nội chất hạt","70S, chỉ nằm trong nhân","80S, chỉ nằm trong ti thể","70S, chỉ bám lưới nội chất"],"Không có màng bao bọc."],
+[8,"Vì sao màng trong ti thể gấp nếp thành mào?",["Tăng diện tích bề mặt cho các phản ứng tạo ATP","Chứa nhiều diệp lục","Bảo vệ DNA","Giảm kích thước ti thể"],"Mào chứa nhiều enzyme hô hấp."],
+[8,"Diệp lục nằm ở đâu trong lục lạp?",["Màng của các túi tilacoid","Chất nền stroma","Màng ngoài","Khoảng giữa hai màng"],"Hấp thụ ánh sáng cho pha sáng."],
+[8,"Điểm nào cho thấy ti thể và lục lạp giống tế bào nhân sơ?",["Có DNA vòng và ribosome 70S, tự nhân đôi","Có màng nhân","Có lưới nội chất","Có thành peptidoglycan"],"Gợi ý nguồn gốc từ vi khuẩn cộng sinh."],
+[8,"Bào quan nào có ở tế bào động vật nhưng thường không có ở thực vật bậc cao?",["Trung thể","Lục lạp","Không bào lớn","Thành tế bào"],"Tham gia hình thành thoi phân bào."],
+[8,"Cholesterol trong màng sinh chất tế bào động vật có vai trò gì?",["Ổn định độ lỏng và tính linh hoạt của màng","Tạo ATP","Làm màng cứng như thành cellulose","Tổng hợp protein"],"Điều hòa độ lỏng khi nhiệt độ thay đổi."],
+[8,"Vì sao tế bào cơ tim chứa rất nhiều ti thể?",["Hoạt động co liên tục, cần nhiều ATP","Cần tổng hợp nhiều protein tiết","Cần quang hợp","Cần nhiều không bào"],"Ti thể cung cấp năng lượng."],
+[8,"Thứ tự tổng hợp và tiết một protein ra ngoài tế bào?",["Ribosome trên lưới hạt, túi vận chuyển, Golgi, túi tiết, màng sinh chất","Golgi, ribosome, màng sinh chất","Lysosome, nhân, màng sinh chất","Ti thể, Golgi, nhân"],"Golgi hoàn thiện và đóng gói."],
+[8,"Nhóm sinh vật nào đều có tế bào nhân thực?",["Nguyên sinh vật, nấm, thực vật, động vật","Vi khuẩn, nấm, động vật","Vi khuẩn cổ, thực vật, nấm","Vi khuẩn lam, thực vật, động vật"],"Vi khuẩn và vi khuẩn cổ là nhân sơ."],
+[10,"Mục đích của thí nghiệm co và phản co nguyên sinh là gì?",["Quan sát hiện tượng thẩm thấu qua màng sinh chất ở tế bào thực vật","Quan sát nhiễm sắc thể","Đếm số lượng ti thể","Quan sát lục lạp quang hợp"],"Cho thấy màng có tính thấm chọn lọc."],
+[10,"Dụng cụ cần dùng trong thí nghiệm là gì?",["Kính hiển vi, lam, lamen, kim mũi mác hoặc dao lam, giấy thấm, ống nhỏ giọt","Máy ly tâm và ống nghiệm","Nhiệt kế và cân điện tử","Đĩa petri và tủ ấm"],"Giấy thấm và ống nhỏ giọt dùng để thay dung dịch."],
+[10,"Vì sao mẫu làm tiêu bản phải thật mỏng, phẳng?",["Để ánh sáng xuyên qua, quan sát rõ một lớp tế bào","Để tế bào khô nhanh","Để tế bào không cần nước","Để tăng nồng độ dung dịch"],"Mẫu dày thì ảnh bị mờ."],
+[10,"Khi mẫu đặt trong nước cất lúc đầu, tế bào quan sát thấy thế nào?",["Tế bào căng, màng sinh chất áp sát thành","Chất nguyên sinh co lại","Tế bào bị vỡ","Không bào biến mất"],"Thành tế bào ngăn không cho vỡ."],
+[10,"Khoảng trống giữa thành tế bào và màng sinh chất khi co nguyên sinh chứa gì?",["Dung dịch ưu trương bên ngoài","Không khí","Chân không","Chất nền ti thể"],"Thành cellulose cho chất tan đi qua."],
+[10,"Điều gì xảy ra với tế bào động vật trong dung dịch ưu trương?",["Nước ra khỏi tế bào, tế bào teo nhăn lại","Nước vào, tế bào vỡ","Tế bào phân chia","Tế bào tạo tế bào mới"],"Tế bào mất nước nên teo lại."],
+[10,"Vì sao rễ cây hút được nước từ đất bình thường?",["Dịch tế bào lông hút ưu trương hơn dung dịch đất, nước thẩm thấu vào","Nước trong đất ưu trương hơn tế bào rễ","Rễ tạo nhiều ATP","Rễ không có màng sinh chất"],"Nước đi vào theo cơ chế thẩm thấu."],
+[10,"Các bước chính của thí nghiệm co và phản co nguyên sinh là gì?",["Làm tiêu bản biểu bì lá, quan sát, nhỏ dung dịch ưu trương, quan sát, rồi thay bằng nước cất","Nhuộm Gram rồi quan sát","Nuôi cấy trong đĩa thạch","Tách chiết lục lạp, đo hấp thụ ánh sáng"],"Dùng tế bào có màu để dễ quan sát."],
+[7,'Thành phần nào sau đây KHÔNG có ở tế bào nhân sơ?',['Màng nhân','Màng sinh chất','Ribosome','Tế bào chất'],'Tế bào nhân sơ chưa có nhân hoàn chỉnh nên không có màng nhân.'],
+[7,'Vật chất di truyền chủ yếu của tế bào nhân sơ nằm ở đâu?',['Vùng nhân','Nhân tế bào','Ti thể','Lục lạp'],'Vùng nhân không có màng bao bọc, chứa DNA dạng vòng.'],
+[7,'Một vi khuẩn bị mất chức năng của ribosome. Hoạt động nào bị ảnh hưởng trực tiếp nhất?',['Tổng hợp protein','Hấp thụ nước','Di chuyển bằng roi','Bảo vệ tế bào'],'Ribosome là nơi tổng hợp protein.'],
+[7,'Hai thành phần có ở cả tế bào nhân sơ và tế bào nhân thực là?',['Màng sinh chất và ribosome','Màng nhân và ribosome','Ti thể và màng sinh chất','Lục lạp và tế bào chất'],'Cả hai đều có màng sinh chất, tế bào chất, ribosome và vật chất di truyền.'],
+[7,'[Đúng/Sai] Vùng nhân chứa vật chất di truyền của tế bào nhân sơ.',['Đúng','Sai'],'Vùng nhân chứa DNA vòng, không có màng bao.'],
+[7,'[Đúng/Sai] Tế bào nhân sơ có ti thể để thực hiện hô hấp tế bào.',['Sai','Đúng'],'Tế bào nhân sơ không có bào quan có màng như ti thể.'],
+[7,'[Tự luận] Trình bày đặc điểm cấu tạo cơ bản của tế bào nhân sơ và chức năng của: thành tế bào, màng sinh chất, tế bào chất, vùng nhân, ribosome.','Đặc điểm: kích thước nhỏ, chưa có nhân hoàn chỉnh (vùng nhân không có màng bao), không có bào quan có màng.\nThành tế bào: giữ hình dạng, bảo vệ tế bào.\nMàng sinh chất: ngăn cách tế bào, trao đổi chất có chọn lọc.\nTế bào chất: nơi diễn ra các phản ứng, chứa ribosome.\nVùng nhân: chứa DNA, điều khiển hoạt động tế bào.\nRibosome: tổng hợp protein.'],
+[7,'[Tự luận] Vì sao kích thước nhỏ mang lại lợi thế cho tế bào nhân sơ trong trao đổi chất và sinh trưởng?','Tế bào nhỏ có tỉ lệ diện tích bề mặt trên thể tích (S/V) lớn.\nTrao đổi chất với môi trường nhanh và hiệu quả hơn; chất khuếch tán trong tế bào nhanh.\nNhờ đó tế bào sinh trưởng và phân chia nhanh.'],
+[7,'[Tự luận] Nêu hai điểm khác biệt cơ bản giữa tế bào nhân sơ và nhân thực. Vì sao gọi là tế bào nhân sơ?','Nhân sơ: chưa có nhân hoàn chỉnh (không có màng nhân), không có bào quan có màng, ribosome nhỏ. Nhân thực: có nhân với màng nhân, có nhiều bào quan có màng và hệ thống nội màng.\nGọi là nhân sơ vì vật chất di truyền chưa được bao bọc bởi màng nhân.'],
+[8,'Thành phần nào trực tiếp kiểm soát hoạt động của tế bào nhân thực thông qua việc lưu giữ vật chất di truyền?',['Nhân tế bào','Ti thể','Không bào','Lysosome'],'Nhân chứa phần lớn DNA, điều khiển hoạt động sống của tế bào.'],
+[8,'Bào quan được xem là trung tâm hô hấp của tế bào là?',['Ti thể','Lục lạp','Ribosome','Bộ máy Golgi'],'Ti thể chuyển hóa chất hữu cơ thành ATP.'],
+[8,'Cấu trúc nào chỉ có ở tế bào thực vật mà không có ở tế bào động vật điển hình?',['Thành tế bào cellulose','Màng sinh chất','Ribosome','Ti thể'],'Thực vật còn có lục lạp và không bào lớn.'],
+[8,'Vì sao tế bào động vật không có thành cellulose nhưng vẫn giữ được hình dạng và hoạt động bình thường?',['Nhờ màng sinh chất và khung xương tế bào','Vì không cần giữ hình dạng','Vì có thành tinh bột','Vì không có tế bào chất'],'Khung xương tế bào nâng đỡ và duy trì hình dạng.'],
+[8,'Nếu bộ máy Golgi bị tổn thương nghiêm trọng, hoạt động nào có thể bị ảnh hưởng?',['Biến đổi, đóng gói và phân phối sản phẩm của tế bào','Nhân đôi DNA','Tổng hợp ATP','Quang hợp'],'Golgi hoàn thiện và đóng gói protein, lipid.'],
+[8,'Peroxisome có vai trò gì trong tế bào?',['Chứa enzyme chuyển hóa lipid và phân giải hydrogen peroxide','Tổng hợp protein','Quang hợp','Chứa DNA'],'Giúp giải độc cho tế bào.'],
+[8,'[Đúng/Sai] Lưới nội chất trơn tham gia tổng hợp lipid.',['Đúng','Sai'],'Lưới trơn không có ribosome, tổng hợp lipid và giải độc.'],
+[8,'[Đúng/Sai] Lục lạp có ở tất cả các tế bào nhân thực.',['Sai','Đúng'],'Lục lạp chỉ có ở tế bào thực vật và tảo.'],
+[8,'[Đúng/Sai] Ribosome trên lưới nội chất hạt trực tiếp tổng hợp ATP cung cấp cho quá trình tiết protein.',['Sai','Đúng'],'Ribosome tổng hợp protein; ATP do ti thể tạo ra.'],
+[8,'[Tự luận] Trình bày chức năng chính của: nhân tế bào, ribosome, ti thể, lục lạp, lưới nội chất và bộ máy Golgi.','Nhân: chứa DNA, điều khiển hoạt động tế bào.\nRibosome: tổng hợp protein.\nTi thể: hô hấp tế bào, tạo ATP.\nLục lạp: quang hợp.\nLưới nội chất hạt: tổng hợp protein; lưới trơn: tổng hợp lipid, giải độc.\nGolgi: biến đổi, đóng gói và phân phối sản phẩm.'],
+[8,'[Tự luận] Giải thích: lưới nội chất hạt và bộ máy Golgi có mối quan hệ phối hợp chặt chẽ trong hoạt động sống của tế bào.','Ribosome trên lưới nội chất hạt tổng hợp protein.\nProtein vào lòng lưới, được gói trong túi vận chuyển đến Golgi.\nGolgi hoàn thiện, đóng gói và phân phối protein (túi tiết) ra ngoài hoặc đến bào quan khác.\nHai bào quan phối hợp qua túi vận chuyển nên liên quan chặt chẽ.'],
+[8,'[Tự luận] Tế bào tuyến tụy tiết nhiều enzyme tiêu hóa. a) Vì sao lưới nội chất hạt và Golgi phát triển mạnh? b) Nếu Golgi bị tổn thương nặng, quá trình tiết enzyme bị ảnh hưởng thế nào?','a) Enzyme là protein: tổng hợp ở lưới nội chất hạt, hoàn thiện và đóng gói ở Golgi; tế bào tiết nhiều nên hai bào quan này phát triển mạnh.\nb) Enzyme không được hoàn thiện, đóng gói và phân phối đúng nên quá trình tiết bị giảm hoặc rối loạn.'],
+[8,'[Tự luận] Giải thích vì sao tế bào cơ tim thường có nhiều ti thể.','Tế bào cơ tim co liên tục nên cần rất nhiều năng lượng.\nTi thể là nơi hô hấp tế bào tạo ATP, nên số lượng ti thể nhiều để cung cấp đủ ATP.'],
+[8,'[Tự luận] So sánh tế bào thực vật và tế bào động vật về cấu tạo.','Giống: đều có màng sinh chất, tế bào chất, nhân, ribosome, ti thể, lưới nội chất, Golgi.\nKhác: thực vật có thành cellulose, lục lạp, không bào lớn; động vật có trung thể (thực vật bậc cao thường không có), không có thành tế bào.'],
+[8,'[Tự luận] Phân tích sự phù hợp giữa cấu tạo và chức năng của nhân tế bào, ti thể và lục lạp.','Nhân: màng kép có lỗ nhân trao đổi chất với tế bào chất; chứa DNA nên điều khiển hoạt động tế bào.\nTi thể: màng trong gấp nếp thành mào làm tăng diện tích chứa enzyme hô hấp, tạo nhiều ATP.\nLục lạp: nhiều túi tilacoid xếp thành grana chứa diệp lục, tăng diện tích hấp thụ ánh sáng; chất nền chứa enzyme tổng hợp đường.'],
+[10,'Vận chuyển thụ động qua màng có đặc điểm nào sau đây?',['Không tiêu tốn năng lượng trực tiếp của tế bào','Luôn cần ATP','Diễn ra ngược chiều gradien nồng độ','Chỉ vận chuyển được các phân tử lớn'],'Chất đi theo chiều gradien nồng độ (từ cao đến thấp).'],
+[10,'Vận chuyển chủ động thường diễn ra theo chiều nào?',['Từ nơi có nồng độ thấp đến nơi có nồng độ cao','Từ nơi có nồng độ cao đến nơi có nồng độ thấp','Luôn theo chiều khuếch tán của nước','Không phụ thuộc vào gradien nồng độ'],'Ngược gradien, cần ATP và protein vận chuyển.'],
+[10,'Sự di chuyển của các phân tử nước qua màng có tính thấm chọn lọc được gọi là?',['Thẩm thấu','Xuất bào','Nhập bào','Thực bào'],'Thẩm thấu là kiểu vận chuyển thụ động của nước.'],
+[10,'Hình thức tế bào đưa các chất có kích thước lớn vào bên trong bằng cách biến dạng màng sinh chất là?',['Nhập bào','Khuếch tán đơn giản','Thẩm thấu','Xuất bào'],'Gồm thực bào và ẩm bào.'],
+[10,'Sự khác nhau cơ bản giữa khuếch tán đơn giản và khuếch tán tăng cường là gì?',['Khuếch tán đơn giản không cần protein vận chuyển, khuếch tán tăng cường cần protein vận chuyển','Khuếch tán đơn giản cần ATP, khuếch tán tăng cường không cần ATP','Khuếch tán đơn giản luôn ngược gradien nồng độ','Khuếch tán tăng cường chỉ xảy ra với nước'],'Cả hai đều theo gradien và không tốn ATP.'],
+[10,'Một tế bào dùng các túi màng để đưa enzyme ra ngoài môi trường. Đây là hình thức?',['Xuất bào','Thực bào','Ẩm bào','Khuếch tán đơn giản'],'Túi tiết hòa vào màng sinh chất rồi giải phóng chất ra ngoài.'],
+[10,'Khi tế bào bạch cầu đưa vi khuẩn vào bên trong để tiêu hóa, hình thức vận chuyển được sử dụng là?',['Thực bào','Xuất bào','Thẩm thấu','Khuếch tán đơn giản'],'Túi chứa vi khuẩn sau đó kết hợp với lysosome để tiêu hóa.'],
+[10,'Một tế bào cần hấp thụ ion khoáng ngay cả khi nồng độ ion bên trong đã cao hơn bên ngoài. Tế bào phải sử dụng hình thức nào?',['Vận chuyển chủ động','Khuếch tán đơn giản','Thẩm thấu','Xuất bào'],'Vận chuyển ngược gradien cần năng lượng (ATP).'],
+[10,'Thành phần cơ bản cấu tạo nên màng sinh chất là?',['Phospholipid và protein','Cellulose và tinh bột','DNA và RNA','Protein và glycogen'],'Màng theo mô hình khảm động; ở tế bào động vật còn có cholesterol.'],
+[10,'[Đúng/Sai] Thẩm thấu là sự di chuyển của nước qua màng có tính thấm chọn lọc.',['Đúng','Sai'],'Nước đi từ nơi nồng độ chất tan thấp đến nơi cao.'],
+[10,'[Đúng/Sai] Vận chuyển thụ động luôn tiêu tốn ATP.',['Sai','Đúng'],'Vận chuyển thụ động không tiêu tốn năng lượng trực tiếp của tế bào.'],
+[10,'[Đúng/Sai] Nồng độ chất A bên trong tế bào luôn cao hơn bên ngoài nhưng tế bào vẫn hấp thụ chất A. Chất A có thể được vận chuyển chủ động vào tế bào.',['Đúng','Sai'],'Chất đi ngược gradien nồng độ nên cần vận chuyển chủ động.'],
+[10,'[Đúng/Sai] Khi tế bào thực vật co nguyên sinh, thành tế bào bị co lại hoàn toàn cùng với màng sinh chất.',['Sai','Đúng'],'Chỉ màng sinh chất và chất nguyên sinh co lại; thành cellulose cứng chắc nên không co.'],
+[10,'[Tự luận] Phân biệt vận chuyển thụ động và chủ động; khuếch tán đơn giản và khuếch tán tăng cường.','Thụ động: theo chiều gradien (cao đến thấp), không tốn ATP. Chủ động: ngược gradien (thấp đến cao), cần ATP và protein vận chuyển.\nKhuếch tán đơn giản: chất đi trực tiếp qua lớp phospholipid kép, không cần protein. Khuếch tán tăng cường: cần protein vận chuyển (kênh, chất mang), vẫn không tốn ATP.'],
+[10,'[Tự luận] Phân biệt môi trường ưu trương, đẳng trương và nhược trương.','Ưu trương: nồng độ chất tan bên ngoài cao hơn trong tế bào, nước đi ra khỏi tế bào.\nĐẳng trương: nồng độ chất tan bằng nhau, nước ra vào cân bằng.\nNhược trương: nồng độ chất tan bên ngoài thấp hơn trong tế bào, nước đi vào tế bào.'],
+[10,'[Tự luận] Trình bày cấu trúc cơ bản của màng sinh chất và giải thích tính thấm chọn lọc của màng.','Cấu trúc: lớp kép phospholipid, các protein xuyên màng và bán xuyên màng, cholesterol (ở tế bào động vật), glycoprotein (mô hình khảm động).\nTính thấm chọn lọc: phân tử nhỏ không phân cực đi qua lớp phospholipid; ion và phân tử phân cực cần protein vận chuyển; màng chỉ cho một số chất đi qua tùy kích thước, tính chất và protein có mặt.'],
+[10,'[Tự luận] Vì sao khi bảo quản thực phẩm bằng muối hoặc đường ở nồng độ cao, vi sinh vật thường khó phát triển?','Nồng độ muối hoặc đường cao tạo môi trường ưu trương.\nNước từ tế bào vi sinh vật đi ra ngoài do thẩm thấu nên chúng mất nước, tế bào co lại, ngừng sinh trưởng hoặc chết.'],
+[10,'[Tự luận] Một tế bào hấp thụ ion khoáng từ môi trường có nồng độ ion thấp hơn bên trong. Khi dùng chất ức chế protein vận chuyển tiêu tốn ATP, tốc độ hấp thụ giảm mạnh. Xác định hình thức vận chuyển và giải thích.','Hình thức: vận chuyển chủ động.\nGiải thích: ion đi ngược gradien nồng độ (từ thấp đến cao), cần năng lượng ATP và protein vận chuyển; ức chế các yếu tố này làm giảm tốc độ hấp thụ.'],
+[10,'[Tự luận] Một tế bào đặt vào dung dịch A thì tăng thể tích, vào dung dịch B thì giảm thể tích. Xác định tương quan nồng độ chất tan và chiều di chuyển của nước.','Dung dịch A: nhược trương (nồng độ chất tan thấp hơn tế bào), nước đi vào tế bào nên tế bào tăng thể tích.\nDung dịch B: ưu trương (nồng độ chất tan cao hơn tế bào), nước đi ra khỏi tế bào nên tế bào giảm thể tích.'],
+[10,'[Tự luận] Thí nghiệm: hai tiêu bản biểu bì lá thài lài tía, một tiêu bản nhỏ nước cất, một tiêu bản nhỏ dung dịch muối nồng độ cao. Dự đoán hiện tượng và giải thích.','Nước cất (nhược trương): nước đi vào, tế bào căng, hình dạng bình thường (không vỡ nhờ thành tế bào).\nMuối đậm đặc (ưu trương): nước đi ra, không bào nhỏ lại, màng sinh chất tách khỏi thành tế bào (co nguyên sinh).\nNếu cho tế bào đã co vào nước cất, nước vào lại và xảy ra phản co nguyên sinh.']
+];
+const HOA=[
+[1,'Nguyên tử gồm những thành phần nào?',['Hạt nhân (proton, neutron) và vỏ electron','Chỉ có proton và electron','Chỉ có neutron và electron','Hạt nhân chỉ gồm electron'],'Hạt nhân nhỏ ở tâm, electron chuyển động xung quanh.'],
+[1,'Điện tích của proton, neutron, electron lần lượt là gì?',['+1, 0, −1','−1, 0, +1','0, +1, −1','+1, −1, 0'],'Nguyên tử trung hòa vì số proton bằng số electron.'],
+[1,'Vì sao khối lượng nguyên tử tập trung ở hạt nhân?',['Khối lượng electron rất nhỏ so với proton và neutron','Electron nặng hơn proton','Neutron mang điện tích dương','Hạt nhân chứa nhiều electron'],'Electron chỉ nhẹ bằng khoảng 1/1840 proton.'],
+[1,'Số hiệu nguyên tử Z cho biết điều gì?',['Số proton trong hạt nhân (bằng số electron)','Số neutron','Tổng số hạt trong nguyên tử','Số lớp electron'],'Z còn là số thứ tự ô nguyên tố.'],
+[1,'Số khối A được tính thế nào?',['A = Z + N (số proton + số neutron)','A = Z − N','A = Z + số electron','A = N − Z'],'Ví dụ: Na có Z = 11, N = 12 nên A = 23.'],
+[1,'Các đồng vị của một nguyên tố giống và khác nhau ở điểm nào?',['Cùng số proton, khác số neutron','Cùng số neutron, khác số proton','Cùng số khối, khác số electron','Cùng số proton, khác số electron'],'Ví dụ: 12C và 14C.'],
+[1,'Ứng dụng thực tế: carbon-14 dùng để làm gì?',['Xác định tuổi của cổ vật, hóa thạch','Khử trùng nước','Sản xuất đèn neon','Làm chất bán dẫn'],'Dựa vào sự phân rã phóng xạ của 14C theo thời gian.'],
+[1,'Ứng dụng thực tế: đồng vị Co-60 dùng trong lĩnh vực nào?',['Xạ trị điều trị ung thư','Làm phân bón','Sản xuất xà phòng','Chế tạo ruột bút chì'],'Tia gamma từ Co-60 tiêu diệt tế bào ung thư.'],
+[1,'Clo có hai đồng vị 35Cl (75%) và 37Cl (25%). Nguyên tử khối trung bình là?',['35,5','36','36,5','35'],'35×0,75 + 37×0,25 = 35,5.'],
+[1,'Thí nghiệm tán xạ hạt alpha của Rutherford chứng minh điều gì?',['Nguyên tử có hạt nhân nhỏ, mang điện dương, chứa hầu hết khối lượng','Nguyên tử là khối cầu đặc đồng nhất','Electron nằm trong hạt nhân','Nguyên tử không có điện tích'],'Đa số hạt alpha xuyên qua, rất ít bị lệch mạnh.'],
+[1,'Các lớp electron K, L, M tương ứng với n bằng?',['n = 1, 2, 3','n = 3, 2, 1','n = 0, 1, 2','n = 2, 4, 6'],'Gần hạt nhân nhất là lớp K (n = 1).'],
+[1,'Số electron tối đa trong lớp thứ n được tính bằng công thức nào?',['2n²','n²','2n','n + 2'],'Lớp M (n = 3) chứa tối đa 18 electron.'],
+[1,'Các phân lớp s, p, d, f chứa tối đa bao nhiêu electron?',['2, 6, 10, 14','2, 4, 6, 8','1, 3, 5, 7','2, 8, 18, 32'],'Mỗi orbital chứa tối đa 2 electron ngược chiều spin.'],
+[1,'Cấu hình electron của Na (Z = 11) là?',['1s²2s²2p⁶3s¹','1s²2s²2p⁶3s²','1s²2s²2p⁵3s²','1s²2s²2p⁶3p¹'],'Có 1 electron lớp ngoài cùng nên Na là kim loại.'],
+[1,'Cấu hình electron của Cl (Z = 17) là?',['1s²2s²2p⁶3s²3p⁵','1s²2s²2p⁶3s²3p⁶','1s²2s²2p⁶3s¹3p⁶','1s²2s²2p⁶3s²3p³'],'Có 7 electron lớp ngoài cùng nên Cl là phi kim.'],
+[1,'Nguyên tử có 1, 2 hoặc 3 electron lớp ngoài cùng thường là?',['Kim loại','Phi kim','Khí hiếm','Á kim'],'Dễ nhường electron để tạo ion dương.'],
+[1,'Nguyên tử có 7 electron lớp ngoài cùng thường là?',['Phi kim, dễ nhận 1 electron','Kim loại, dễ nhường 1 electron','Khí hiếm','Kim loại kiềm'],'Ví dụ: F, Cl.'],
+[1,'Ứng dụng thực tế: vì sao khí hiếm (He, Ne) dùng làm bóng bay, đèn quảng cáo?',['Lớp ngoài cùng bền vững nên rất trơ về hóa học','Dễ phản ứng với oxygen','Dễ nhường electron','Dễ tạo liên kết ion'],'He nhẹ và không cháy; Ne phát sáng đỏ khi phóng điện.'],
+[2,'Các nguyên tố trong bảng tuần hoàn được sắp xếp theo nguyên tắc nào?',['Điện tích hạt nhân tăng dần; cùng số lớp electron thành hàng; cùng số electron hóa trị thành cột','Khối lượng giảm dần','Theo thứ tự chữ cái','Theo trạng thái rắn, lỏng, khí'],'Đây là nguyên tắc cơ bản của bảng tuần hoàn hiện đại.'],
+[2,'Chu kì là gì?',['Hàng ngang gồm các nguyên tố có cùng số lớp electron','Cột dọc gồm các nguyên tố có tính chất giống nhau','Nhóm nguyên tố cùng khối lượng','Tập hợp các đồng vị'],'Số thứ tự chu kì bằng số lớp electron.'],
+[2,'Bảng tuần hoàn hiện nay có bao nhiêu chu kì?',['7','8','6','18'],'Chu kì 1, 2, 3 là chu kì nhỏ; 4–7 là chu kì lớn.'],
+[2,'Số thứ tự của nhóm A bằng đại lượng nào?',['Số electron hóa trị (lớp ngoài cùng)','Số lớp electron','Số neutron','Số khối'],'Ví dụ: Cl có 7 electron ngoài cùng nên ở nhóm VIIA.'],
+[2,'Vì sao các nguyên tố cùng nhóm A có tính chất hóa học tương tự nhau?',['Có cùng số electron hóa trị','Có cùng số lớp electron','Có cùng khối lượng','Có cùng số neutron'],'Electron hóa trị quyết định tính chất hóa học.'],
+[2,'Na (Z = 11) nằm ở vị trí nào trong bảng tuần hoàn?',['Chu kì 3, nhóm IA','Chu kì 1, nhóm IIIA','Chu kì 2, nhóm IA','Chu kì 3, nhóm IIA'],'Có 3 lớp electron, 1 electron ngoài cùng.'],
+[2,'Cl (Z = 17) nằm ở vị trí nào?',['Chu kì 3, nhóm VIIA','Chu kì 3, nhóm VIA','Chu kì 2, nhóm VIIA','Chu kì 7, nhóm IIIA'],'Cl thuộc nhóm halogen.'],
+[2,'Trong một chu kì, từ trái sang phải bán kính nguyên tử biến đổi thế nào?',['Giảm dần','Tăng dần','Không đổi','Tăng rồi giảm'],'Điện tích hạt nhân tăng, hút electron mạnh hơn.'],
+[2,'Trong một nhóm A, từ trên xuống dưới bán kính nguyên tử biến đổi thế nào?',['Tăng dần','Giảm dần','Không đổi','Giảm rồi tăng'],'Số lớp electron tăng.'],
+[2,'Độ âm điện biến đổi thế nào trong chu kì và trong nhóm A?',['Chu kì: tăng dần. Nhóm: giảm dần khi đi xuống','Chu kì: giảm dần. Nhóm: tăng dần khi đi xuống','Tăng theo cả hai chiều','Không thay đổi'],'Fluorine có độ âm điện lớn nhất.'],
+[2,'Trong các kim loại kiềm Li, Na, K, kim loại nào phản ứng với nước mạnh nhất?',['K','Na','Li','Cả ba như nhau'],'Xuống nhóm IA, tính kim loại tăng.'],
+[2,'Trong các halogen, đơn chất nào có tính phi kim mạnh nhất?',['F2','Cl2','Br2','I2'],'Tính phi kim giảm dần từ F đến I.'],
+[2,'Ứng dụng thực tế: chất nào dùng để khử trùng nước máy, bể bơi?',['Chlorine (Cl2) hoặc hợp chất chứa chlorine','Neon','Sodium','Hydrogen'],'Chlorine là phi kim mạnh, diệt vi khuẩn.'],
+[2,'Oxide của kim loại mạnh như Na2O tan trong nước tạo ra gì?',['Dung dịch base (NaOH)','Dung dịch acid','Muối trung tính','Khí hydrogen'],'Oxide kim loại điển hình là oxide base.'],
+[2,'Oxide của phi kim như SO3 tan trong nước tạo ra gì? (Liên hệ mưa acid)',['Acid (H2SO4)','Base','Muối','Nước'],'Mưa acid do SO2, NO2 từ khí thải công nghiệp.'],
+[2,'Nội dung của định luật tuần hoàn là gì?',['Tính chất của nguyên tố và hợp chất biến đổi tuần hoàn theo chiều tăng điện tích hạt nhân','Tính chất nguyên tố không đổi','Khối lượng nguyên tử tăng đều','Số neutron luôn bằng số proton'],'Do cấu hình electron lớp ngoài cùng lặp lại tuần hoàn.'],
+[2,'Ý nghĩa thực tế của bảng tuần hoàn là gì?',['Dự đoán tính chất của nguyên tố và hợp chất dựa vào vị trí','Đo khối lượng nguyên tử','Tính nhiệt độ sôi của nước','Tạo ra nguyên tố mới từ không khí'],'Mendeleev đã dự đoán trước germanium.'],
+[3,'Nội dung quy tắc octet là gì?',['Nguyên tử có xu hướng đạt 8 electron lớp ngoài cùng (2 với H, He) giống khí hiếm','Nguyên tử luôn nhường hết electron','Nguyên tử luôn nhận thêm 8 electron','Nguyên tử có 4 electron lớp ngoài cùng'],'Đạt cấu hình khí hiếm thì bền vững.'],
+[3,'Liên kết ion được hình thành bởi lực nào?',['Lực hút tĩnh điện giữa ion dương và ion âm','Sự dùng chung electron','Lực hút giữa các phân tử','Lực hấp dẫn'],'Ví dụ: Na+ và Cl− trong NaCl.'],
+[3,'Nguyên tử Na tạo ion như thế nào?',['Nhường 1 electron thành Na+','Nhận 1 electron thành Na−','Nhường 2 electron thành Na2+','Nhận 7 electron'],'Na+ có cấu hình giống Ne.'],
+[3,'Liên kết ion thường hình thành giữa?',['Kim loại điển hình và phi kim điển hình','Hai phi kim giống nhau','Hai kim loại','Hai khí hiếm'],'Ví dụ: NaCl, MgO.'],
+[3,'Tính chất chung của hợp chất ion là gì?',['Nhiệt độ nóng chảy cao; dẫn điện khi nóng chảy hoặc tan trong nước','Nhiệt độ nóng chảy thấp; dễ bay hơi','Dẫn điện khi ở thể rắn','Luôn không tan trong nước'],'Do lực hút tĩnh điện mạnh.'],
+[3,'Ứng dụng thực tế: vì sao dung dịch nước muối ăn dẫn điện?',['Có ion Na+ và Cl− chuyển động tự do','Có phân tử NaCl trung hòa','Có electron tự do','Có nguyên tử Na và Cl'],'Muối rắn thì ion bị giữ cố định nên không dẫn điện.'],
+[3,'Liên kết cộng hóa trị được hình thành bằng cách nào?',['Dùng chung một hay nhiều cặp electron','Nhường hẳn electron','Lực hút giữa phân tử','Nhận proton'],'Thường giữa các nguyên tử phi kim.'],
+[3,'Phân tử nào chỉ chứa liên kết cộng hóa trị không phân cực?',['Cl2','HCl','H2O','NH3'],'Hai nguyên tử giống nhau có độ âm điện bằng nhau.'],
+[3,'Liên kết O–H trong phân tử nước thuộc loại nào?',['Cộng hóa trị phân cực','Cộng hóa trị không phân cực','Ion','Hydrogen'],'O có độ âm điện lớn hơn H.'],
+[3,'Phân loại liên kết theo hiệu độ âm điện (Δχ) như thế nào?',['Δχ ≥ 1,7: ion; 0,4 ≤ Δχ < 1,7: cộng hóa trị phân cực; Δχ < 0,4: không phân cực','Δχ < 0,4: ion; Δχ ≥ 1,7: không phân cực','Δχ ≥ 0,4: ion','Không phụ thuộc vào Δχ'],'Đây là cách phân loại gần đúng.'],
+[3,'Phân tử N2 có đặc điểm gì?',['Liên kết ba giữa hai nguyên tử N, rất bền','Liên kết đơn, kém bền','Liên kết ion','Liên kết đôi, rất dễ phân hủy'],'Mỗi N có 5 electron ngoài cùng, dùng chung 3 cặp.'],
+[3,'Ứng dụng thực tế: vì sao bơm khí N2 vào bao bì thực phẩm?',['N2 trơ ở điều kiện thường, hạn chế oxi hóa và hư hỏng','N2 làm thực phẩm cháy','N2 tạo màu cho thực phẩm','N2 có mùi thơm'],'Liên kết ba bền nên N2 ít phản ứng.'],
+[3,'Phân tử CO2 có công thức cấu tạo nào?',['O=C=O (hai liên kết đôi)','O–C–O (liên kết đơn)','C≡O–O','O≡C≡O'],'Phân tử thẳng, không phân cực dù có liên kết phân cực.'],
+[3,'Phân tử NH3 có bao nhiêu liên kết N–H và cặp electron chưa liên kết trên N?',['3 liên kết và 1 cặp','2 liên kết và 2 cặp','4 liên kết và 0 cặp','3 liên kết và 2 cặp'],'N có 5 electron ngoài cùng: dùng chung 3, còn dư 2 (1 cặp).'],
+[3,'Năng lượng liên kết càng lớn thì liên kết như thế nào?',['Càng bền','Càng kém bền','Dễ bị phá vỡ','Không liên quan'],'Ví dụ liên kết ba bền hơn liên kết đơn.'],
+[3,'Đặc điểm chung của nhiều hợp chất cộng hóa trị là gì?',['Nhiệt độ nóng chảy, sôi thấp; nhiều chất không dẫn điện','Nhiệt độ nóng chảy rất cao','Luôn tan trong nước','Luôn dẫn điện'],'Ví dụ đường ăn tan trong nước nhưng không dẫn điện.'],
+[3,'Liên kết hydrogen hình thành giữa nguyên tử H (liên kết với N, O, F) và?',['Nguyên tử N, O hoặc F có cặp electron chưa liên kết ở phân tử khác','Nguyên tử kim loại','Nguyên tử khí hiếm','Ion Na+'],'Ví dụ: giữa các phân tử H2O.'],
+[3,'Vì sao nước có nhiệt độ sôi cao bất thường so với H2S?',['Do liên kết hydrogen giữa các phân tử nước','Do nước có khối lượng nhỏ hơn','Do liên kết O–H là liên kết ion','Do nước không có liên kết'],'Cần nhiều năng lượng để phá vỡ liên kết hydrogen.'],
+[3,'Ứng dụng thực tế: vì sao nước đá nổi trên nước lỏng?',['Liên kết hydrogen tạo cấu trúc rỗng, khối lượng riêng nhỏ hơn','Nước đá có khối lượng nhỏ hơn','Nước đá không có liên kết','Nước đá chứa khí hydrogen'],'Giúp sinh vật sống được dưới lớp băng ở hồ.'],
+[3,'Ứng dụng thực tế: tắc kè bám được trên tường nhờ tương tác nào là chính?',['Tương tác van der Waals','Liên kết ion','Liên kết cộng hóa trị','Liên kết kim loại'],'Lực yếu nhưng rất nhiều ở lông chân.'],
+[4,'Số oxi hóa của nguyên tử trong đơn chất bằng bao nhiêu?',['0','+1','−1','Bằng số electron lớp ngoài cùng'],'Ví dụ: Fe, O2, H2.'],
+[4,'Quy ước số oxi hóa của O trong hầu hết hợp chất là?',['−2','+2','−1','0'],'Trừ peroxide (−1), ví dụ H2O2.'],
+[4,'Quy ước số oxi hóa của H trong hầu hết hợp chất là?',['+1','−1','0','+2'],'Trừ hydride kim loại (−1), ví dụ NaH.'],
+[4,'Tổng số oxi hóa của các nguyên tử trong phân tử trung hòa bằng?',['0','1','Số electron','Số proton'],'Với ion thì bằng điện tích của ion.'],
+[4,'Số oxi hóa của S trong H2SO4 là bao nhiêu?',['+6','+4','+2','−2'],'2(+1) + x + 4(−2) = 0 nên x = +6.'],
+[4,'Số oxi hóa của Mn trong KMnO4 là bao nhiêu?',['+7','+6','+4','+2'],'(+1) + x + 4(−2) = 0 nên x = +7.'],
+[4,'Chất khử là chất nào?',['Chất nhường electron, số oxi hóa tăng','Chất nhận electron, số oxi hóa tăng','Chất nhường electron, số oxi hóa giảm','Chất không thay đổi số oxi hóa'],'Quá trình đó gọi là sự oxi hóa.'],
+[4,'Chất oxi hóa là chất nào?',['Chất nhận electron, số oxi hóa giảm','Chất nhường electron, số oxi hóa giảm','Chất nhận electron, số oxi hóa tăng','Chất có số oxi hóa bằng 0'],'Quá trình đó gọi là sự khử.'],
+[4,'Dấu hiệu nhận biết phản ứng oxi hóa – khử là gì?',['Có sự thay đổi số oxi hóa của một số nguyên tố','Có tạo kết tủa','Có tỏa nhiệt','Có đổi màu'],'Bản chất là sự chuyển electron.'],
+[4,'Trong phản ứng Fe + CuSO4 → FeSO4 + Cu, chất khử là?',['Fe','CuSO4','FeSO4','Cu'],'Fe: 0 → +2 (nhường 2e).'],
+[4,'Phản ứng nào KHÔNG phải phản ứng oxi hóa – khử?',['NaOH + HCl → NaCl + H2O','Zn + 2HCl → ZnCl2 + H2','2Na + Cl2 → 2NaCl','C + O2 → CO2'],'Không có nguyên tố nào thay đổi số oxi hóa.'],
+[4,'Nguyên tắc cân bằng bằng phương pháp thăng bằng electron là gì?',['Tổng electron chất khử nhường bằng tổng electron chất oxi hóa nhận','Số nguyên tử mỗi vế khác nhau','Tổng số oxi hóa mỗi vế khác nhau','Số phân tử hai vế bằng nhau'],'Dựa trên bảo toàn electron.'],
+[4,'Ứng dụng thực tế: sắt bị gỉ là hiện tượng gì?',['Fe bị oxi hóa bởi O2 (có hơi ẩm)','Fe bị khử bởi O2','Fe bay hơi','Fe tạo hợp chất cộng hóa trị với nước'],'Biện pháp: sơn, mạ kẽm, bôi dầu mỡ.'],
+[4,'Ứng dụng thực tế: vì sao mạ kẽm hoặc sơn giúp bảo vệ đồ sắt?',['Ngăn Fe tiếp xúc với oxygen và hơi ẩm','Làm Fe nhẹ hơn','Biến Fe thành nguyên tố khác','Tăng nhiệt độ nóng chảy'],'Kẽm còn bị oxi hóa trước nên bảo vệ sắt.'],
+[4,'Ứng dụng thực tế: pin điện hóa hoạt động dựa trên điều gì?',['Phản ứng oxi hóa – khử làm electron chuyển qua dây dẫn tạo dòng điện','Phản ứng trao đổi tạo kết tủa','Sự bay hơi','Sự nóng chảy'],'Ví dụ: pin trong điều khiển, đồng hồ.'],
+[1,'Cấu hình electron của nguyên tử Cu (Z = 29) ở trạng thái cơ bản là?',['[Ar]3d¹⁰4s¹','[Ar]3d⁹4s²','[Ar]3d¹⁰4s²','[Ar]3d⁸4s³'],'Cu và Cr là hai trường hợp đặc biệt: electron chuyển từ 4s sang 3d để đạt cấu hình bão hòa hoặc bán bão hòa.'],
+[1,'Cấu hình electron của ion Fe³⁺ (Fe: Z = 26) là?',['[Ar]3d⁵','[Ar]3d⁶4s²','[Ar]3d³4s²','[Ar]3d⁴'],'Fe: [Ar]3d⁶4s². Nhường 2 electron 4s trước, rồi 1 electron 3d.'],
+[1,'Cấu hình electron của ion Cl⁻ (Z = 17) là?',['1s²2s²2p⁶3s²3p⁶','1s²2s²2p⁶3s²3p⁵','1s²2s²2p⁶3s²3p⁴','1s²2s²2p⁶3s²'],'Cl nhận 1 electron, giống cấu hình của khí hiếm Ar.'],
+[1,'[Trả lời ngắn] Nguyên tử X có tổng số hạt p, n, e bằng 40, số hạt mang điện nhiều hơn số hạt không mang điện là 12. Số khối của X là?',['27','26','28','13'],'2Z + N = 40 và 2Z − N = 12 nên Z = 13, N = 14, A = 27 (aluminium).'],
+[1,'[Trả lời ngắn] Magnesium có 3 đồng vị: 24Mg (79%), 25Mg (10%), 26Mg (11%). Nguyên tử khối trung bình của Mg là?',['24,32','24,50','25,00','24,00'],'24×0,79 + 25×0,10 + 26×0,11 = 24,32.'],
+[1,'Đồng có hai đồng vị 63Cu và 65Cu, nguyên tử khối trung bình là 63,5. Phần trăm số nguyên tử 63Cu là?',['75%','25%','50%','73%'],'63x + 65(1 − x) = 63,5 nên x = 0,75.'],
+[1,'Nguyên tử có 11 proton và 12 neutron được kí hiệu là?',['²³₁₁X','¹¹₂₃X','¹²₁₁X','²³₁₂X'],'A = 11 + 12 = 23, Z = 11 (sodium).'],
+[1,'Lớp electron thứ 3 (n = 3) có tổng cộng bao nhiêu orbital nguyên tử (AO)?',['9','3','6','18'],'Số AO của lớp n là n² = 9 (1 AO s, 3 AO p, 5 AO d).'],
+[1,'Nguyên tử N (Z = 7) ở trạng thái cơ bản có bao nhiêu electron độc thân?',['3','1','2','5'],'2p³: ba electron vào 3 AO p, mỗi AO một electron (quy tắc Hund).'],
+[1,'Hình dạng của orbital s và orbital p lần lượt là?',['Hình cầu và hình số 8 nổi','Hình số 8 nổi và hình cầu','Cả hai đều hình cầu','Cả hai đều hình số 8 nổi'],'AO p có 3 hướng: px, py, pz.'],
+[1,'Mỗi orbital nguyên tử chứa tối đa bao nhiêu electron và với điều kiện nào?',['2 electron có spin ngược chiều','1 electron','2 electron cùng chiều spin','3 electron'],'Đây là nguyên lí Pauli.'],
+[1,'[Đúng/Sai] Nguyên tử Al (Z = 13) có 3 electron ở lớp ngoài cùng.',['Đúng','Sai'],'Al: 1s²2s²2p⁶3s²3p¹, lớp ngoài cùng có 3 electron.'],
+[1,'[Đúng/Sai] Hạt nhân của nguyên tử sulfur có 16 electron.',['Sai','Đúng'],'Electron nằm ở lớp vỏ; hạt nhân chỉ có proton và neutron.'],
+[1,'[Đúng/Sai] Hai đồng vị của cùng một nguyên tố có cùng số proton nhưng khác số neutron.',['Đúng','Sai'],'Nên khác số khối nhưng tính chất hóa học giống nhau.'],
+[1,'[Đúng/Sai] Ở trạng thái cơ bản, nguyên tử Fe (Z = 26) có 4 electron độc thân.',['Đúng','Sai'],'3d⁶4s²: 6 electron ở 5 AO d nên có 4 electron độc thân.'],
+[1,'[Tự luận] Cho P (Z = 15): viết cấu hình electron, công thức oxide cao nhất và hydroxide tương ứng.','Cấu hình: 1s²2s²2p⁶3s²3p³ hay [Ne]3s²3p³.\nOxide cao nhất: P2O5. Hydroxide tương ứng: H3PO4 (acid).\nCTCT H3PO4: một liên kết P=O và ba nhóm P–O–H.'],
+[1,'[Tự luận] Neon có phổ khối gồm 20Ne (90,0%), 21Ne (1,0%), 22Ne (9,0%). Viết kí hiệu các đồng vị và tính nguyên tử khối trung bình.','Có 3 đồng vị: ²⁰₁₀Ne, ²¹₁₀Ne, ²²₁₀Ne.\nNTK trung bình = 20×0,90 + 21×0,01 + 22×0,09 = 20,19.'],
+[1,'[Tự luận] Nguyên tử X có tổng số hạt 82, số hạt mang điện nhiều hơn số hạt không mang điện là 22. Xác định Z, A và viết cấu hình electron của X.','2Z + N = 82 và 2Z − N = 22 nên Z = 26, N = 30, A = 56.\nCấu hình: [Ar]3d⁶4s² (X là iron).'],
+[1,'[Tự luận] Chlorine có 2 đồng vị, đồng vị thứ nhất hơn đồng vị thứ hai 2 neutron và chiếm 25%. Biết NTK trung bình là 35,5, tìm số khối của hai đồng vị.','Gọi số khối đồng vị thứ hai là A, đồng vị thứ nhất là A + 2.\n0,25(A + 2) + 0,75A = 35,5 nên A = 35.\nHai đồng vị: ³⁵Cl và ³⁷Cl.'],
+[2,'Nguyên tử X có cấu hình electron [Ne]3s²3p⁴. Vị trí của X trong bảng tuần hoàn là?',['Chu kì 3, nhóm VIA','Chu kì 3, nhóm IVA','Chu kì 4, nhóm VIA','Chu kì 2, nhóm VIA'],'3 lớp electron nên chu kì 3; 6 electron hóa trị nên nhóm VIA.'],
+[2,'Nguyên tố có cấu hình [Ar]3d¹⁰4s¹ nằm ở vị trí nào?',['Ô 29, chu kì 4, nhóm IB','Ô 29, chu kì 4, nhóm IA','Ô 28, chu kì 4, nhóm IB','Ô 29, chu kì 3, nhóm IB'],'Tổng 29 electron nên Z = 29; electron hóa trị ở 3d và 4s nên thuộc nhóm B.'],
+[2,'Anion Y²⁻ có cấu hình 1s²2s²2p⁶. Vị trí của Y trong bảng tuần hoàn là?',['Chu kì 2, nhóm VIA','Chu kì 2, nhóm VIIIA','Chu kì 3, nhóm VIA','Chu kì 2, nhóm IIA'],'Y²⁻ có 10 electron nên Y có 8 electron: 1s²2s²2p⁴ (oxygen).'],
+[2,'Cation M²⁺ có cấu hình 1s²2s²2p⁶3s²3p⁶. Vị trí của M là?',['Chu kì 4, nhóm IIA','Chu kì 3, nhóm VIIIA','Chu kì 4, nhóm IA','Chu kì 3, nhóm IIA'],'M²⁺ có 18 electron nên M có 20 electron: [Ar]4s² (calcium).'],
+[2,'Nguyên tố nhóm VA có công thức oxide cao nhất và hợp chất khí với hydrogen là?',['R2O5 và RH3','R2O3 và RH5','RO3 và RH2','R2O7 và RH'],'Hóa trị cao nhất với oxygen bằng số thứ tự nhóm; hóa trị với H bằng 8 trừ số nhóm.'],
+[2,'Bán kính nguyên tử tăng dần theo dãy nào?',['F, O, N, C','C, N, O, F','F, N, O, C','O, F, C, N'],'Cùng chu kì 2, Z tăng thì bán kính giảm: F < O < N < C.'],
+[2,'Độ âm điện giảm dần theo dãy nào?',['F, O, Cl, S','S, Cl, O, F','O, F, S, Cl','Cl, F, S, O'],'F (3,98) > O (3,44) > Cl (3,16) > S (2,58).'],
+[2,'Dãy nào xếp đúng theo chiều tính kim loại tăng dần?',['Al, Mg, Na, K','K, Na, Mg, Al','Na, K, Mg, Al','Mg, Al, K, Na'],'Chu kì 3: Al < Mg < Na; nhóm IA: Na < K.'],
+[2,'Trong chu kì 3, từ Na đến Cl, tính acid của hydroxide cao nhất biến đổi thế nào?',['Tăng dần','Giảm dần','Không đổi','Tăng rồi giảm'],'Tính base giảm, tính acid tăng: NaOH (base mạnh) đến HClO4 (acid mạnh).'],
+[2,'[Trả lời ngắn] Cho 7,8 g kim loại kiềm R tác dụng hết với nước thu được 2,479 L H2 (đkc). Nguyên tử khối của R là?',['39','23','7','85'],'n(H2) = 0,1 mol nên n(R) = 0,2 mol, M = 7,8 / 0,2 = 39 (potassium).'],
+[2,'[Trả lời ngắn] Cho 2,4 g kim loại hóa trị II tác dụng hết với dung dịch HCl loãng dư thu được 2,479 L H2 (đkc). Nguyên tử khối của kim loại là?',['24','40','65','56'],'n(H2) = 0,1 mol nên n(KL) = 0,1 mol; M = 24 (magnesium).'],
+[2,'[Trả lời ngắn] Nguyên tố R có hợp chất khí với hydrogen là RH2 và chứa 5,88% H về khối lượng. Nguyên tử khối của R là?',['32','16','35,5','12'],'2 / (R + 2) = 0,0588 nên R = 32 (sulfur).'],
+[2,'[Đúng/Sai] Trong một nhóm A, từ trên xuống dưới, bán kính nguyên tử tăng và độ âm điện giảm.',['Đúng','Sai'],'Số lớp electron tăng nên lực hút của hạt nhân với electron ngoài cùng giảm.'],
+[2,'[Đúng/Sai] Hydroxide cao nhất của nguyên tố nhóm VIA có tính base mạnh.',['Sai','Đúng'],'Là phi kim nên hydroxide cao nhất (như H2SO4) có tính acid.'],
+[2,'[Đúng/Sai] Nguyên tố có cấu hình [Ar]4s¹ thuộc chu kì 4, nhóm IA và có oxide cao nhất là X2O.',['Đúng','Sai'],'Hóa trị cao nhất là I: oxide X2O, hydroxide XOH là base mạnh.'],
+[2,'[Đúng/Sai] Hai nguyên tố ở hai nhóm A liên tiếp trong cùng chu kì, có tổng số proton bằng 23, là Na và Mg.',['Đúng','Sai'],'11 + 12 = 23; cùng chu kì 3, nhóm IA và IIA.'],
+[2,'[Tự luận] Xác định R thuộc nhóm VIIA, biết oxide cao nhất của R chứa 38,8% R về khối lượng. (F = 19, Cl = 35,5, Br = 80, I = 127)','Oxide cao nhất: R2O7.\n2R / (2R + 112) = 0,388 nên R = 35,5.\nR là chlorine (Cl), chu kì 3, nhóm VIIA.'],
+[2,'[Tự luận] Cho Mg (Z = 12): viết cấu hình electron, vị trí trong bảng tuần hoàn, oxide và hydroxide cao nhất.','Cấu hình: 1s²2s²2p⁶3s² hay [Ne]3s².\nVị trí: ô 12, chu kì 3, nhóm IIA.\nOxide: MgO (basic oxide). Hydroxide: Mg(OH)2 (base).'],
+[3,'Để đạt cấu hình bền của khí hiếm, nguyên tử Al (Z = 13) có xu hướng?',['Nhường 3 electron thành Al³⁺','Nhận 5 electron thành Al⁵⁻','Nhường 5 electron','Nhận 3 electron thành Al³⁻'],'Al có 3 electron ngoài cùng nên dễ nhường 3 electron.'],
+[3,'Quá trình nào mô tả đúng sự tạo thành ion của nguyên tử S (Z = 16) theo quy tắc octet?',['S + 2e → S²⁻','S → S²⁺ + 2e','S + 6e → S⁶⁻','S → S⁶⁺ + 6e'],'S có 6 electron ngoài cùng nên dễ nhận thêm 2 electron.'],
+[3,'Hợp chất nào sau đây là hợp chất ion?',['MgF2','HF','CO2','NH3'],'Mg là kim loại điển hình, F là phi kim điển hình.'],
+[3,'Chất nào chỉ có liên kết cộng hóa trị không phân cực?',['N2','HCl','CO2','H2S'],'Hai nguyên tử giống nhau nên độ âm điện bằng nhau.'],
+[3,'Chất nào sau đây có liên kết cộng hóa trị phân cực?',['H2S','O2','Cl2','H2'],'S và H có độ âm điện khác nhau.'],
+[3,'Liên kết trong phân tử HCl hình thành do sự xen phủ giữa các orbital nào?',['AO s của H và AO p của Cl','AO s của H và AO s của Cl','AO p của H và AO p của Cl','AO s của Cl và AO p của H'],'H: 1s¹; Cl: 3p⁵ có 1 electron độc thân ở AO p.'],
+[3,'Dựa vào hiệu độ âm điện, liên kết trong NaCl (χNa = 0,93; χCl = 3,16) là loại nào?',['Liên kết ion','Cộng hóa trị không phân cực','Cộng hóa trị phân cực','Liên kết hydrogen'],'Δχ = 2,23 ≥ 1,7 nên là liên kết ion.'],
+[3,'Trong dãy ion Na⁺, NH4⁺, Cl⁻, SO4²⁻, Ca²⁺, OH⁻ có bao nhiêu cation?',['3','2','4','5'],'Cation: Na⁺, NH4⁺, Ca²⁺.'],
+[3,'Chất nào sau đây tạo được liên kết hydrogen giữa các phân tử cùng loại?',['HF','CH4','H2S','CO2'],'F có độ âm điện lớn và có cặp electron chưa liên kết, liên kết với H.'],
+[3,'Liên kết nào bền nhất trong các liên kết H–F, H–Cl, H–Br?',['H–F','H–Cl','H–Br','Bền như nhau'],'F nhỏ nhất nên liên kết H–F ngắn và có năng lượng liên kết lớn nhất.'],
+[3,'Năng lượng liên kết Cl–Cl, Br–Br, I–I lần lượt là 243, 193, 151 kJ/mol. Độ bền phân tử giảm theo thứ tự?',['Cl2 > Br2 > I2','I2 > Br2 > Cl2','Br2 > Cl2 > I2','Cl2 > I2 > Br2'],'Năng lượng liên kết càng lớn thì liên kết càng bền.'],
+[3,'Tương tác van der Waals được tạo ra do?',['Tương tác tĩnh điện lưỡng cực – lưỡng cực giữa các nguyên tử hay phân tử','Sự cho nhận electron','Sự dùng chung electron','Lực hút giữa ion dương và ion âm'],'Là loại tương tác yếu nhất giữa các phân tử.'],
+[3,'[Đúng/Sai] Liên kết hydrogen mạnh hơn tương tác van der Waals nhưng yếu hơn liên kết cộng hóa trị.',['Đúng','Sai'],'Thứ tự độ mạnh: ion, cộng hóa trị > hydrogen > van der Waals.'],
+[3,'[Đúng/Sai] Phân tử H2O có hai liên kết pi (π).',['Sai','Đúng'],'Các liên kết O–H là liên kết đơn (sigma), không có liên kết pi.'],
+[3,'[Đúng/Sai] Liên kết O–H trong phân tử H2O phân cực, cặp electron dùng chung lệch về phía O.',['Đúng','Sai'],'χO = 3,44 lớn hơn χH = 2,20.'],
+[3,'[Đúng/Sai] Hợp chất tạo bởi Na⁺ và O²⁻ có công thức NaO và nhiệt độ nóng chảy thấp.',['Sai','Đúng'],'Công thức đúng là Na2O; hợp chất ion có nhiệt độ nóng chảy cao.'],
+[3,'[Tự luận] Biểu diễn sự tạo thành liên kết ion trong MgF2 và Na2O.','Mg → Mg²⁺ + 2e; mỗi F + 1e → F⁻. Mg²⁺ + 2F⁻ → MgF2.\n2Na → 2Na⁺ + 2e; O + 2e → O²⁻. 2Na⁺ + O²⁻ → Na2O.'],
+[3,'[Tự luận] Vận dụng quy tắc octet, viết công thức cấu tạo của Cl2, O2, N2, NH3, CO2.','Cl2: Cl–Cl (1 cặp chung).\nO2: O=O (2 cặp chung).\nN2: N≡N (3 cặp chung).\nNH3: N liên kết đơn với 3 H, còn 1 cặp electron chưa liên kết trên N.\nCO2: O=C=O (mỗi O còn 2 cặp electron chưa liên kết).']
+];
+const LY=[
+[1,'Đối tượng nghiên cứu của Vật lí là gì?',['Các dạng vận động của vật chất và năng lượng','Sự sống của sinh vật','Phản ứng giữa các chất','Cấu tạo cơ thể người'],'Vật lí là nền tảng của nhiều ngành khoa học và công nghệ.'],
+[1,'Lĩnh vực nào của Vật lí nghiên cứu chuyển động của các vật?',['Cơ học','Quang học','Nhiệt học','Điện từ học'],'Ví dụ: chuyển động của xe, của quả bóng.'],
+[1,'Các bước chính của phương pháp thực nghiệm là gì?',['Quan sát, đặt giả thuyết, làm thí nghiệm kiểm tra, rút ra kết luận','Đoán kết quả rồi viết báo cáo','Chỉ đọc sách rồi kết luận','Làm thí nghiệm một lần là đủ'],'Kết quả thí nghiệm dùng để kiểm chứng giả thuyết.'],
+[1,'Quy tắc an toàn khi làm thí nghiệm điện là gì?',['Kiểm tra dây dẫn, ngắt nguồn điện trước khi thay đổi mạch','Dùng tay ướt chạm vào ổ điện','Cắm điện trước rồi mới nối mạch','Tự ý tháo vỏ thiết bị đang chạy'],'Luôn tuân thủ hướng dẫn của giáo viên.'],
+[1,'Đơn vị SI của chiều dài, khối lượng và thời gian lần lượt là?',['m, kg, s','km, g, h','cm, tấn, phút','m, g, s'],'Đây là ba trong bảy đơn vị cơ bản của SI.'],
+[1,'Đổi 72 km/h sang m/s được bao nhiêu?',['20 m/s','72 m/s','7,2 m/s','259 m/s'],'72 × 1000 / 3600 = 20.'],
+[1,'Sai số hệ thống thường do nguyên nhân nào?',['Dụng cụ đo hoặc phương pháp đo chưa chính xác','Các yếu tố ngẫu nhiên khó kiểm soát','Người đo thay đổi liên tục','Do đo quá nhiều lần'],'Ví dụ: kim đồng hồ không chỉ đúng số 0 ban đầu.'],
+[1,'Sai số tỉ đối của phép đo được tính thế nào?',['δ = ΔA / Ā × 100%','δ = Ā / ΔA','δ = ΔA × Ā','δ = ΔA − Ā'],'Cho biết mức độ chính xác của phép đo.'],
+[1,'Ứng dụng thực tế: vì sao nên đo nhiều lần rồi lấy giá trị trung bình?',['Để giảm ảnh hưởng của sai số ngẫu nhiên','Để mất nhiều thời gian hơn','Để triệt tiêu hoàn toàn mọi sai số','Để thay đổi đơn vị đo'],'Giá trị trung bình gần giá trị thực hơn một lần đo.'],
+[1,'Ứng dụng thực tế: thiết bị nào dựa trên kiến thức Vật lí?',['Máy chụp X-quang, điện thoại, xe điện','Chỉ có máy tính','Chỉ có đồng hồ cơ','Không có thiết bị nào'],'Vật lí là cơ sở của công nghệ hiện đại.'],
+[2,'Quãng đường và độ dịch chuyển khác nhau thế nào?',['Quãng đường là đại lượng vô hướng, độ dịch chuyển là vectơ','Quãng đường là vectơ, độ dịch chuyển vô hướng','Hai đại lượng luôn bằng nhau','Độ dịch chuyển luôn lớn hơn quãng đường'],'Độ dịch chuyển có hướng, nối vị trí đầu và cuối.'],
+[2,'Một người đi từ A đến B rồi quay về A. Độ dịch chuyển của người đó là bao nhiêu?',['0','Gấp đôi quãng đường AB','Bằng quãng đường AB','Không xác định'],'Vị trí đầu và cuối trùng nhau.'],
+[2,'Tốc độ trung bình được tính bằng công thức nào?',['Quãng đường chia thời gian','Độ dịch chuyển chia thời gian','Thời gian chia quãng đường','Quãng đường nhân thời gian'],'Là đại lượng vô hướng.'],
+[2,'Vận tốc trung bình khác tốc độ trung bình ở điểm nào?',['Vận tốc là vectơ, tính theo độ dịch chuyển','Vận tốc luôn nhỏ hơn tốc độ','Vận tốc không có đơn vị','Vận tốc tính theo khối lượng'],'v = d / t.'],
+[2,'Trong đồ thị độ dịch chuyển – thời gian của chuyển động thẳng đều, độ dốc đường thẳng cho biết gì?',['Vận tốc của vật','Gia tốc của vật','Khối lượng của vật','Quãng đường đã đi'],'Đường thẳng dốc hơn nghĩa là vận tốc lớn hơn.'],
+[2,'Đặc điểm của chuyển động thẳng đều là gì?',['Vận tốc không đổi theo thời gian','Gia tốc tăng dần','Quỹ đạo là đường cong','Vận tốc tăng đều'],'Ví dụ: xe chạy ổn định trên đường thẳng.'],
+[2,'Xe chạy thẳng đều với v = 15 m/s. Quãng đường đi được sau 20 s là?',['300 m','35 m','0,75 m','150 m'],'d = vt = 15 × 20 = 300 m.'],
+[2,'Gia tốc của chuyển động được định nghĩa thế nào?',['a = Δv / Δt, đơn vị m/s²','a = Δd / Δt, đơn vị m/s','a = v × t, đơn vị m','a = Δt / Δv'],'Cho biết vận tốc biến đổi nhanh hay chậm.'],
+[2,'Chuyển động thẳng biến đổi đều có đặc điểm nào?',['Gia tốc không đổi','Vận tốc không đổi','Quãng đường không đổi','Gia tốc bằng 0'],'Vận tốc thay đổi đều theo thời gian.'],
+[2,'Công thức vận tốc của chuyển động thẳng biến đổi đều là?',['v = v0 + at','v = v0 − t / a','v = at²','v = v0 × a × t'],'v0 là vận tốc ban đầu.'],
+[2,'Công thức tính độ dịch chuyển trong chuyển động thẳng biến đổi đều là?',['d = v0t + ½at²','d = vt²','d = v0 + at','d = ½vt'],'Áp dụng khi a không đổi.'],
+[2,'Công thức liên hệ vận tốc, gia tốc và độ dịch chuyển (không có thời gian) là?',['v² − v0² = 2ad','v − v0 = 2ad','v² + v0² = 2ad','v = v0 + 2ad'],'Hữu ích khi đề không cho thời gian.'],
+[2,'Ô tô khởi hành từ nghỉ với a = 2 m/s². Vận tốc sau 5 s là?',['10 m/s','2,5 m/s','7 m/s','25 m/s'],'v = 0 + 2 × 5 = 10 m/s.'],
+[2,'Với ô tô ở câu trước, quãng đường đi được trong 5 s là?',['25 m','10 m','50 m','12,5 m'],'d = ½ × 2 × 5² = 25 m.'],
+[2,'Chuyển động thẳng chậm dần đều có đặc điểm nào?',['Gia tốc ngược chiều với vận tốc','Gia tốc cùng chiều với vận tốc','Gia tốc bằng 0','Vận tốc tăng dần'],'Tức a và v trái dấu.'],
+[2,'Ứng dụng thực tế: nếu tốc độ xe tăng gấp đôi và phanh với cùng gia tốc thì quãng đường phanh thay đổi thế nào?',['Tăng gấp 4 lần','Tăng gấp 2 lần','Không đổi','Tăng gấp 8 lần'],'Từ v² = 2ad nên d tỉ lệ với v². Vì vậy cần giữ khoảng cách an toàn.'],
+[2,'Rơi tự do là chuyển động như thế nào?',['Chỉ chịu tác dụng của trọng lực, bỏ qua lực cản','Rơi với vận tốc không đổi','Rơi trong không khí có lực cản lớn','Chuyển động ngang đều'],'Mọi vật rơi tự do cùng một gia tốc g.'],
+[2,'Gia tốc rơi tự do ở gần mặt đất xấp xỉ bao nhiêu?',['9,8 m/s²','1,6 m/s²','98 m/s²','0 m/s²'],'Thường lấy g = 10 m/s² khi tính nhanh.'],
+[2,'Công thức vận tốc và quãng đường rơi của vật rơi tự do (v0 = 0) là?',['v = gt; h = ½gt²','v = g/t; h = gt','v = gt²; h = ½gt','v = ½gt; h = gt²'],'Giống chuyển động nhanh dần đều với a = g.'],
+[2,'Thả vật từ độ cao 20 m (g = 10 m/s²). Thời gian rơi chạm đất là?',['2 s','4 s','1 s','10 s'],'t = √(2h/g) = √4 = 2 s.'],
+[2,'Ứng dụng thực tế: vì sao trong không khí lông vũ rơi chậm hơn hòn bi, còn trong chân không thì rơi như nhau?',['Do lực cản không khí tác dụng lên lông vũ lớn hơn','Do lông vũ không có trọng lực','Do g khác nhau với mỗi vật','Do hòn bi nặng hơn nên g lớn hơn'],'Trong chân không chỉ còn trọng lực nên rơi như nhau.'],
+[2,'Chuyển động ném ngang được phân tích thành các chuyển động thành phần nào?',['Đều theo phương ngang và rơi tự do theo phương thẳng đứng','Đều theo phương thẳng đứng và rơi tự do theo phương ngang','Cả hai phương đều chuyển động thẳng đều','Cả hai phương đều rơi tự do'],'Quỹ đạo là một nhánh parabol.'],
+[3,'Nội dung định luật 1 Newton là gì?',['Vật không chịu lực hoặc chịu lực cân bằng thì giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều','Vật luôn chuyển động theo hướng của lực','Lực làm vật chuyển động đều','Mọi vật đều dừng lại khi hết lực'],'Còn gọi là định luật quán tính.'],
+[3,'Quán tính là gì và đại lượng nào đo mức quán tính?',['Xu hướng giữ nguyên trạng thái chuyển động; đo bằng khối lượng','Xu hướng đổi hướng; đo bằng vận tốc','Lực kéo vật về tâm; đo bằng trọng lượng','Xu hướng tăng tốc; đo bằng gia tốc'],'Khối lượng càng lớn, quán tính càng lớn.'],
+[3,'Ứng dụng thực tế: vì sao khi xe phanh gấp, hành khách bị lao về phía trước?',['Do quán tính, cơ thể có xu hướng giữ nguyên chuyển động','Do xe kéo người về phía trước','Do trọng lực tăng','Do lực ma sát của ghế'],'Vì vậy cần thắt dây an toàn.'],
+[3,'Nội dung định luật 2 Newton là gì?',['Gia tốc tỉ lệ thuận với lực tác dụng và tỉ lệ nghịch với khối lượng (a = F/m)','Gia tốc tỉ lệ nghịch với lực','Lực bằng khối lượng chia gia tốc','Gia tốc không phụ thuộc khối lượng'],'Gia tốc cùng hướng với lực.'],
+[3,'Vật 2 kg chịu lực 10 N. Gia tốc của vật là?',['5 m/s²','20 m/s²','0,2 m/s²','8 m/s²'],'a = F/m = 10/2 = 5 m/s².'],
+[3,'Với cùng một lực, vật có khối lượng lớn hơn thì gia tốc thế nào?',['Nhỏ hơn','Lớn hơn','Bằng nhau','Bằng 0'],'Ví dụ: đẩy xe rỗng nhẹ hơn đẩy xe chở đầy hàng.'],
+[3,'Nội dung định luật 3 Newton là gì?',['Lực và phản lực cùng độ lớn, ngược chiều, đặt lên hai vật khác nhau','Lực và phản lực cùng chiều','Lực và phản lực đặt lên cùng một vật','Phản lực luôn nhỏ hơn lực'],'Chúng xuất hiện và mất đi đồng thời.'],
+[3,'Ứng dụng thực tế: tên lửa bay lên được nhờ nguyên lí nào?',['Khí phụt ra phía sau tạo phản lực đẩy tên lửa lên','Không khí đẩy tên lửa từ dưới lên','Trọng lực kéo tên lửa lên','Lực ma sát với mặt đất'],'Áp dụng định luật 3 Newton.'],
+[3,'Vì sao cặp lực – phản lực không triệt tiêu nhau?',['Vì chúng đặt lên hai vật khác nhau','Vì chúng không cùng độ lớn','Vì chúng cùng chiều','Vì chúng xuất hiện ở thời điểm khác nhau'],'Chỉ các lực đặt lên cùng một vật mới cân bằng.'],
+[3,'Trọng lượng của vật có khối lượng 5 kg (g = 9,8 m/s²) xấp xỉ bao nhiêu?',['49 N','5 N','0,5 N','490 N'],'P = mg = 5 × 9,8 = 49 N.'],
+[3,'Khối lượng và trọng lượng của một vật khác nhau thế nào?',['Khối lượng không đổi, trọng lượng thay đổi theo g','Cả hai luôn không đổi','Khối lượng đổi theo g, trọng lượng không đổi','Hai đại lượng giống nhau'],'Ở Mặt Trăng, trọng lượng nhỏ hơn khoảng 6 lần.'],
+[3,'Lực ma sát nghỉ có đặc điểm nào?',['Giữ vật đứng yên khi có lực tác dụng, có giá trị cực đại','Luôn lớn hơn lực kéo','Chỉ xuất hiện khi vật trượt','Luôn bằng 0'],'Ma sát nghỉ cực đại thường lớn hơn ma sát trượt.'],
+[3,'Công thức tính độ lớn lực ma sát trượt là?',['Fms = μN','Fms = μ/N','Fms = N/μ','Fms = μ + N'],'N là áp lực vuông góc, μ là hệ số ma sát.'],
+[3,'Ứng dụng thực tế: vì sao bôi dầu nhớt vào các bộ phận máy?',['Giảm ma sát, giảm mòn và tỏa nhiệt','Tăng ma sát','Tăng khối lượng máy','Tăng trọng lực'],'Ma sát có hại trong trường hợp này.'],
+[3,'Ứng dụng thực tế: ma sát có lợi trong trường hợp nào?',['Đi bộ, phanh xe, cầm nắm đồ vật','Bánh xe quay trong ổ trục','Pít-tông chạy trong xi-lanh','Trượt băng'],'Không có ma sát thì không đi bộ được.'],
+[3,'Vật nằm yên trên mặt phẳng ngang thì phản lực pháp tuyến N có độ lớn thế nào?',['Bằng trọng lực P','Lớn hơn P','Nhỏ hơn P','Bằng 0'],'N và P cân bằng nên vật đứng yên.'],
+[3,'Ứng dụng thực tế: vì sao người nhảy dù rơi chậm khi dù mở?',['Dù tăng lực cản của không khí','Dù làm giảm trọng lực','Dù tăng khối lượng người','Dù làm tăng gia tốc rơi'],'Khi lực cản cân bằng trọng lực thì rơi đều.'],
+[3,'Vật 2 kg chịu lực kéo 12 N và lực ma sát 4 N ngược chiều. Gia tốc của vật là?',['4 m/s²','8 m/s²','6 m/s²','2 m/s²'],'a = (12 − 4)/2 = 4 m/s².']
+];
+const KEEP=[0,2,5,8,49,16,17,18,19,28,61,31,32,33,43,44];
+const HIDE=[0,2,6,7,9,10,15,16,17,20,22,24,28,29,30,34,37,40,42,43,45,46,47,48,49,50,53,54,72,76,81,83,101,122];
+const META={
+sinh:{tab:'Phần 1 · Sinh học',title:'Flashcard Sinh học 10',sub:'Theo đề cương cuối kì 1 · Bài 7, 8, 10. Chọn bài rồi bấm bắt đầu.',tag:'Bài',labels:[['all','Tất cả'],[7,'Bài 7 Nhân sơ'],[8,'Bài 8 Nhân thực'],[10,'Bài 10 Qua màng']],sum:{7:'Tế bào nhân sơ nhỏ (1–5 µm), S/V lớn nên trao đổi chất nhanh. Không có màng nhân, DNA vòng ở vùng nhân, chỉ có ribosome 70S. Thành peptidoglycan; Gram dương nhuộm tím, Gram âm đỏ.',8:'Tế bào nhân thực có nhân và bào quan có màng. Ti thể tạo ATP, lục lạp quang hợp, Golgi đóng gói, lưới hạt tổng hợp protein, lysosome tiêu hóa. Màng sinh chất theo mô hình khảm động.',10:'Màng sinh chất gồm lớp kép phospholipid và protein, có tính thấm chọn lọc. Vận chuyển thụ động (không tốn ATP, theo gradien): khuếch tán đơn giản, khuếch tán tăng cường (cần protein), thẩm thấu. Vận chuyển chủ động: ngược gradien, cần ATP và protein. Nhập bào (thực bào, ẩm bào) và xuất bào dùng túi màng. Ưu trương: nước ra; nhược trương: nước vào; đẳng trương: cân bằng.'}},
+hoa:{tab:'Phần 2 · Hóa học',title:'Flashcard Hóa học 10',sub:'Học kì 1 · Chương 1–3 (Chương 4 tạm khóa), chỉ giữ phần trọng tâm theo đề cương.',tag:'Chương',locked:[4],labels:[['all','Tất cả'],[1,'Ch.1 Nguyên tử'],[2,'Ch.2 Bảng tuần hoàn'],[3,'Ch.3 Liên kết'],[4,'Ch.4 Oxi hóa – khử']],sum:{1:'Nguyên tử gồm hạt nhân (proton +, neutron 0) và vỏ electron (−). Z = số proton = số electron; A = Z + N. Đồng vị: cùng Z, khác N. Electron xếp theo lớp, phân lớp (s, p, d, f), mỗi lớp tối đa 2n². Chú ý cấu hình đặc biệt của Cr, Cu và cách tính nguyên tử khối trung bình.',2:'Bảng tuần hoàn xếp theo Z tăng dần: chu kì (hàng, cùng số lớp e) và nhóm (cột, cùng số e hóa trị). Trong chu kì: bán kính giảm, độ âm điện và tính phi kim tăng. Trong nhóm A đi xuống: bán kính và tính kim loại tăng. Oxide kim loại tạo base, oxide phi kim tạo acid.',3:'Quy tắc octet: nguyên tử đạt 8 electron ngoài cùng (2 với H). Liên kết ion: nhường, nhận electron, lực hút tĩnh điện (NaCl). Liên kết cộng hóa trị: dùng chung electron (H2O, CO2, N2). Liên kết hydrogen mạnh hơn van der Waals nhưng yếu hơn liên kết ion và cộng hóa trị.',4:'Số oxi hóa là điện tích giả định của nguyên tử. Chất khử nhường electron (số oxi hóa tăng), chất oxi hóa nhận electron (giảm). Cân bằng bằng thăng bằng electron. Ứng dụng: gỉ sắt, mạ kẽm chống gỉ, pin điện hóa.'}},
+ly:{tab:'Phần 3 · Vật lí',title:'Flashcard Vật lí 10',sub:'Học kì 1 · Chương 1–3, có tóm tắt và ví dụ thực tế.',tag:'Chương',labels:[['all','Tất cả'],[1,'Ch.1 Đơn vị, sai số'],[2,'Ch.2 Chuyển động'],[3,'Ch.3 Newton và lực']],sum:{1:'Vật lí nghiên cứu các dạng vận động của vật chất và năng lượng. Phương pháp: quan sát, đặt giả thuyết, thí nghiệm, kết luận. Đơn vị SI: m, kg, s. Sai số gồm sai số hệ thống và ngẫu nhiên; sai số tỉ đối δ = ΔA/Ā × 100%. Ứng dụng: đo nhiều lần rồi lấy trung bình để giảm sai số.',2:'Độ dịch chuyển là vectơ, quãng đường là vô hướng; v = d/t. Chuyển động thẳng biến đổi đều: v = v0 + at; d = v0t + ½at²; v² − v0² = 2ad. Rơi tự do: g ≈ 9,8 m/s², v = gt, h = ½gt². Ném ngang là tổng hợp của chuyển động đều và rơi tự do (quỹ đạo parabol). Ứng dụng: quãng đường phanh tăng 4 lần khi tốc độ gấp đôi.',3:'Newton 1: tổng lực bằng 0 thì vật giữ nguyên trạng thái (quán tính). Newton 2: a = F/m. Newton 3: lực và phản lực cùng độ lớn, ngược chiều, đặt lên hai vật khác nhau. Trọng lực P = mg; ma sát trượt Fms = μN. Ứng dụng: dây an toàn, tên lửa, dù rơi chậm, bôi dầu giảm ma sát.'}}
+};
+let Q=BIO,sub='sinh';
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+let sel="all",pool=[],i=0,score=0,wrong=[];
+
+function chips(){$("#chips").innerHTML="";META[sub].labels.forEach(([k,t])=>{const n=k==="all"?Q.length:Q.filter(q=>q[0]===k).length;const b=document.createElement("button");b.className="chip"+(sel===k?" on":"");const lk=(META[sub].locked||[]).includes(k);b.textContent=lk?t+" 🔒":t+" ("+n+")";b.disabled=lk;b.onclick=()=>{sel=k;$("#sm").hidden=true;chips()};$("#chips").appendChild(b)})}
+function view(v){["home","quiz","res"].forEach(x=>$("#"+x).hidden=x!==v);window.scrollTo(0,0)}
+function begin(list){pool=sh(list);i=0;score=0;wrong=[];view("quiz");ask()}
+function ask(){
+ const q=pool[i];$("#pg").textContent="Câu "+(i+1)+"/"+pool.length;$("#sc").textContent="Đúng: "+score;
+ $("#bar").style.width=(i/pool.length*100)+"%";$("#tag").textContent=META[sub].tag+" "+q[0];$("#qt").textContent=q[1];
+ $("#ex").hidden=true;$("#nx").hidden=true;const box=$("#ops");box.innerHTML="";
+ if(typeof q[2]==="string"){essay(q,box);return}
+ sh(q[2].map((t,k)=>({t,ok:k===0}))).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;b.dataset.ok=o.ok?1:0;b.onclick=()=>pick(b,q);box.appendChild(b)})
+}
+function pick(b,q){
+ const ok=b.dataset.ok==="1";document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.ok==="1")x.classList.add("ok")});
+ if(ok)score++;else{b.classList.add("no");wrong.push(q)}
+ $("#sc").textContent="Đúng: "+score;$("#ex").textContent=(ok?"Chính xác. ":"Chưa đúng. ")+q[3];$("#ex").hidden=false;
+ $("#nx").textContent=i+1<pool.length?"Câu tiếp theo":"Xem kết quả";$("#nx").hidden=false
+}
+function essay(q,box){const b=document.createElement("button");b.className="opt";b.textContent="Xem đáp án";b.onclick=()=>{box.innerHTML="";const ex=$("#ex");ex.innerHTML="<b>Đáp án gợi ý</b><br>"+q[2].replace(/\n/g,"<br>");ex.hidden=false;[["Mình làm đúng",1],["Chưa đúng",0]].forEach(([t,ok])=>{const c=document.createElement("button");c.className="opt";c.textContent=t;c.onclick=()=>{if(ok)score++;else wrong.push(q);$("#sc").textContent="Đúng: "+score;box.innerHTML="";$("#nx").textContent=i+1<pool.length?"Câu tiếp theo":"Xem kết quả";$("#nx").hidden=false};box.appendChild(c)})};box.appendChild(b)}
+function finish(){
+ $("#rs").textContent=score+"/"+pool.length;
+ $("#rm").textContent=wrong.length?"Bạn sai "+wrong.length+" câu. Làm lại các câu sai để nhớ lâu hơn.":"Tuyệt vời, bạn đúng hết!";
+ $("#rw").hidden=!wrong.length;view("res")
+}
+$("#nx").onclick=()=>{i++;i<pool.length?ask():finish()};
+$("#go").onclick=()=>begin(sel==="all"?Q:Q.filter(q=>q[0]===sel));
+$("#rw").onclick=()=>begin(wrong);
+$("#ra").onclick=()=>begin(sel==="all"?Q:Q.filter(q=>q[0]===sel));
+$("#rh").onclick=()=>{view("home");chips()};
+function setSub(s){sub=s;Q=s==="sinh"?BIO.filter((q,k)=>k>73||KEEP.includes(k)):s==="ly"?LY:HOA.filter((q,k)=>!HIDE.includes(k)&&!(META.hoa.locked||[]).includes(q[0]));sel="all";$("#ttl").textContent=META[s].title;$("#sub").textContent=META[s].sub;$("#sm").hidden=true;$("#tabs").innerHTML="";Object.keys(META).forEach(k=>{const b=document.createElement("button");b.className="tab"+(k===s?" on":"");b.textContent=META[k].tab;b.onclick=()=>setSub(k);$("#tabs").appendChild(b)});chips()}
+$("#sb").onclick=()=>{const m=META[sub],e=$("#sm");if(!e.hidden){e.hidden=true;return}const ks=sel==="all"?Object.keys(m.sum).filter(k=>!(m.locked||[]).includes(+k)):[String(sel)];e.innerHTML=ks.map(k=>"<b>"+m.tag+" "+k+"</b><br>"+m.sum[k]).join("<hr>");e.hidden=false};
+setSub("sinh");
+</script>
+<script>
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js")}catch(e){}})}
+</script>
+</body>
+</html>
